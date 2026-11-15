@@ -12,6 +12,8 @@ export interface Formatters {
   locale: Locale;
   money: (paisa: number, options?: FormatMoneyOptions) => string;
   qty: (milli: number) => string;
+  /** Plain whole number in the locale's digits (serial numbers, counts). */
+  number: (n: number) => string;
   date: (value: Date | string) => string;
   dateTime: (value: Date) => string;
   words: (paisa: number) => string;
@@ -32,6 +34,7 @@ export function makeFormatters(locale: Locale): Formatters {
     locale,
     money: (paisa, options) => formatMoney(paisa, locale, options),
     qty: (milli) => formatQty(milli, locale),
+    number: (n) => new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-IN", { maximumFractionDigits: 0 }).format(n),
     date: (value) => formatDate(value, locale),
     dateTime: (value) => formatDateTime(value, locale),
     words: (paisa) => amountInWords(paisa, locale),
