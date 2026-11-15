@@ -6,6 +6,7 @@
 #   public/, .next/static/             static files (standalone leaves them out)
 #   prisma/migrations/                 applied by scripts/migrate.mjs
 #   ops/seed.mjs                       the seed script bundled into one file
+#   ops/seed-demo.mjs                  optional demo data (deploy.sh demo), bundled the same way
 #   scripts/, ecosystem.config.cjs     deploy, backup, migrate, pm2 config
 #   BUILD_INFO                         Node version the native modules were built for
 #
@@ -32,6 +33,12 @@ pnpm exec esbuild prisma/seed.ts --bundle --platform=node --format=esm --target=
   --external:better-sqlite3 --log-level=warning \
   --banner:js="import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" \
   --outfile="$OUT/ops/seed.mjs"
+# The demo goes through the app's services, which import "server-only";
+# the react-server condition resolves that to an empty module.
+pnpm exec esbuild prisma/seed-demo.ts --bundle --platform=node --format=esm --target=node20 \
+  --conditions=react-server --external:better-sqlite3 --log-level=warning \
+  --banner:js="import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" \
+  --outfile="$OUT/ops/seed-demo.mjs"
 
 # better-sqlite3 only loads under the Node major version it was built for.
 node -e 'console.log(`NODE_VERSION=${process.version}\nNODE_MODULES_ABI=${process.versions.modules}\nCOMMIT=${process.argv[1]}\nBUILT_AT=${new Date().toISOString()}`)' \

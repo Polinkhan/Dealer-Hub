@@ -4,6 +4,7 @@
 #   deploy.sh deploy   <app-dir> <release-id>   back up, migrate, switch, restart
 #   deploy.sh rollback <app-dir> [release-id]   switch back to the previous (or given) release
 #   deploy.sh seed     <app-dir>                create the business and default logins (once)
+#   deploy.sh demo     <app-dir>                add demo data for previewing (backs up first; skips if there are sales)
 #
 # The release arrives prebuilt from GitHub Actions (scripts/package-release.sh),
 # so nothing is installed or compiled here: a 1 GB VPS is enough.
@@ -21,8 +22,8 @@ set -Eeuo pipefail
 COMMAND="${1:-}"
 APP_DIR="${2:-}"
 RELEASE_ID="${3:-}"
-[[ "$COMMAND" =~ ^(deploy|rollback|seed)$ && -n "$APP_DIR" ]] || {
-  echo "usage: deploy.sh deploy <app-dir> <release-id> | rollback <app-dir> [release-id] | seed <app-dir>" >&2
+[[ "$COMMAND" =~ ^(deploy|rollback|seed|demo)$ && -n "$APP_DIR" ]] || {
+  echo "usage: deploy.sh deploy <app-dir> <release-id> | rollback <app-dir> [release-id] | seed <app-dir> | demo <app-dir>" >&2
   exit 2
 }
 APP_DIR="$(cd "$APP_DIR" && pwd -P)"
@@ -113,6 +114,18 @@ if [[ "$COMMAND" == "seed" ]]; then
   check_node "$CURRENT"
   cd "$CURRENT"
   node ops/seed.mjs
+  exit 0
+fi
+
+# --- demo -----------------------------------------------------------------
+if [[ "$COMMAND" == "demo" ]]; then
+  [[ -f "$CURRENT/ops/seed-demo.mjs" ]] || fail "the live release has no ops/seed-demo.mjs; deploy a newer release first"
+  check_node "$CURRENT"
+  DB_FILE="$(env_get DATABASE_URL)"; DB_FILE="${DB_FILE#file:}"
+  cd "$CURRENT"
+  log "Backing up the database before adding demo data"
+  bash scripts/backup-db.sh "$DB_FILE" "$SHARED/backups" "pre-demo"
+  node ops/seed-demo.mjs
   exit 0
 fi
 

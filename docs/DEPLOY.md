@@ -309,7 +309,16 @@ It does nothing if a business already exists.
 `owner123`, and change all three passwords in **Settings → Users**. The
 defaults are published in the README, and the site is on the internet.
 
-The demo data (`pnpm db:demo`) is not shipped to the server.
+To preview every screen with sample data (customers, memos, payments,
+cheques, stock, staff, incentives), you can load the demo data:
+
+```bash
+bash /home/ubuntu/apps/dealer-hub/current/scripts/deploy.sh demo /home/ubuntu/apps/dealer-hub
+```
+
+It backs up the database to `shared/backups/` first and does nothing if the
+business already has sales. Only do this on a database you will wipe before
+real use: demo documents can be cancelled but not deleted.
 
 ---
 
