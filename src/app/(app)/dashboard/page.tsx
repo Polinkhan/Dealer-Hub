@@ -136,7 +136,7 @@ export default async function DashboardPage() {
                 <div key={p.id} className="space-y-1">
                   <div className="flex justify-between gap-2 text-sm">
                     <span className="truncate">{fmt.name(p)}</span>
-                    <QtyText value={p.qty} unit={p.unit} className="font-medium" />
+                    <QtyText value={p.qty} unit={fmt.unit(p.unit, p.unitBn)} className="font-medium" />
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                     <div
@@ -218,7 +218,7 @@ export default async function DashboardPage() {
                 <Link href={`/stock/movements?product=${r.productId}`} className="truncate hover:underline">
                   {fmt.name(r)}
                 </Link>
-                <QtyText value={r.total} unit={r.unitShort} className="font-medium text-destructive" />
+                <QtyText value={r.total} unit={fmt.unit(r.unitShort, r.unitBn)} className="font-medium text-destructive" />
               </div>
             ))}
           </CardContent>

@@ -75,7 +75,7 @@ export default async function MovementsPage({ searchParams }: PageProps<"/stock/
       {result ? (
         <>
           <p className="text-sm text-muted-foreground">
-            {t("common.openingBalance")}: <QtyText value={result.opening} unit={result.product.unitShort} className="font-medium text-foreground" />
+            {t("common.openingBalance")}: <QtyText value={result.opening} unit={fmt.unit(result.product.unitShort, result.product.unitBn)} className="font-medium text-foreground" />
           </p>
           <DataTable columns={columns} data={result.rows} rowKey={(r) => r.id} />
         </>

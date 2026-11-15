@@ -249,6 +249,7 @@ export interface StockLevelRow {
   sku: string | null;
   categoryName: string | null;
   unitShort: string;
+  unitBn: string | null;
   /** milli-units per warehouse id */
   byWarehouse: Record<string, number>;
   total: number;
@@ -279,7 +280,7 @@ export async function getStockMatrix(
         ...(filters.q ? { OR: [{ name: { contains: filters.q } }, { nameBn: { contains: filters.q } }, { sku: { contains: filters.q } }] } : {}),
       },
       orderBy: { name: "asc" },
-      include: { category: { select: { name: true } }, unit: { select: { shortName: true } } },
+      include: { category: { select: { name: true } }, unit: { select: { shortName: true, nameBn: true } } },
     }),
     getStockLevels(db, ctx),
   ]);
@@ -295,6 +296,7 @@ export async function getStockMatrix(
       sku: p.sku,
       categoryName: p.category?.name ?? null,
       unitShort: p.unit.shortName,
+      unitBn: p.unit.nameBn,
       byWarehouse,
       total,
       avgCost: showCost ? avg : null,
@@ -326,10 +328,10 @@ export async function getMovements(
   ctx: Ctx,
   productId: string,
   opts: { warehouseId?: string; from: string; to: string },
-): Promise<{ opening: number; rows: MovementRow[]; product: { name: string; nameBn: string | null; unitShort: string } }> {
+): Promise<{ opening: number; rows: MovementRow[]; product: { name: string; nameBn: string | null; unitShort: string; unitBn: string | null } }> {
   const product = await db.product.findFirst({
     where: { id: productId, businessId: ctx.businessId },
-    select: { name: true, nameBn: true, unit: { select: { shortName: true } } },
+    select: { name: true, nameBn: true, unit: { select: { shortName: true, nameBn: true } } },
   });
   if (!product) throw new NotFoundError("product");
   const showCost = can(ctx.role, "cost.view");
@@ -352,7 +354,7 @@ export async function getMovements(
   const opening = balance;
   return {
     opening,
-    product: { name: product.name, nameBn: product.nameBn, unitShort: product.unit.shortName },
+    product: { name: product.name, nameBn: product.nameBn, unitShort: product.unit.shortName, unitBn: product.unit.nameBn },
     rows: movements.map((m) => {
       balance += m.qty;
       const ref = refs.get(refKey(m.refType, m.refId));

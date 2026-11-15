@@ -61,7 +61,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
       cell: (p) => (
         <div className="flex items-center justify-end gap-2">
           {p.isLow && <Badge variant="destructive">{t("products.low")}</Badge>}
-          <QtyText value={p.stock} unit={p.unitShort} />
+          <QtyText value={p.stock} unit={fmt.unit(p.unitShort, p.unitBn)} />
         </div>
       ),
     },

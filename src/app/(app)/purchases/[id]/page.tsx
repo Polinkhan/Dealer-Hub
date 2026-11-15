@@ -104,7 +104,7 @@ export default async function PurchasePage({ params }: PageProps<"/purchases/[id
                 id: i.id,
                 name: fmt.name({ name: i.productName, nameBn: i.productNameBn }),
                 qty: i.qty,
-                unit: i.unit,
+                unit: fmt.unit(i.unit, i.unitBn),
                 unitPrice: i.unitPrice,
                 lineTotal: i.lineTotal,
                 extra: <MoneyText value={i.landedUnitCost} className="text-muted-foreground" />,

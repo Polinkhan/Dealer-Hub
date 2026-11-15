@@ -31,6 +31,7 @@ export interface TargetRow {
   categoryId: string | null;
   categoryName: string | null;
   unitShort: string | null;
+  unitBn: string | null;
   rewardNote: string | null;
 }
 
@@ -62,7 +63,7 @@ export async function listTargets(ctx: Ctx, opts: { supplierId?: string } = {}):
     orderBy: [{ periodEnd: "desc" }],
     include: {
       supplier: { select: { name: true } },
-      product: { select: { name: true, unit: { select: { shortName: true } } } },
+      product: { select: { name: true, unit: { select: { shortName: true, nameBn: true } } } },
       category: { select: { name: true } },
     },
   });
@@ -88,6 +89,7 @@ export async function listTargets(ctx: Ctx, opts: { supplierId?: string } = {}):
         categoryId: t.categoryId,
         categoryName: t.category?.name ?? null,
         unitShort: t.product?.unit.shortName ?? null,
+        unitBn: t.product?.unit.nameBn ?? null,
         rewardNote: t.rewardNote,
       };
     }),

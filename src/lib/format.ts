@@ -17,6 +17,8 @@ export interface Formatters {
   date: (value: Date | string) => string;
   dateTime: (value: Date) => string;
   words: (paisa: number) => string;
+  /** Unit label: the Bangla unit name in Bangla when set, else the short code. */
+  unit: (shortName: string | null | undefined, nameBn?: string | null) => string;
   /** Picks nameBn in Bangla when it is set. */
   name: (record: { name: string; nameBn?: string | null } | null | undefined) => string;
 }
@@ -39,5 +41,6 @@ export function makeFormatters(locale: Locale): Formatters {
     dateTime: (value) => formatDateTime(value, locale),
     words: (paisa) => amountInWords(paisa, locale),
     name: (record) => localizedName(record, locale),
+    unit: (shortName, nameBn) => (locale === "bn" && nameBn ? nameBn : (shortName ?? "")),
   };
 }

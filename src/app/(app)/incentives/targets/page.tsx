@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export default async function TargetsPage() {
   const ctx = await requirePermission("incentive.manage");
   const [targets, options, t, fmt] = await Promise.all([listTargets(ctx), loadIncentiveFormOptions(ctx), getTranslations(), getFormat()]);
-  const show = (metric: "QUANTITY" | "AMOUNT", value: number, unit: string | null) =>
+  const show = (metric: "QUANTITY" | "AMOUNT", value: number, unit: string) =>
     metric === "QUANTITY" ? `${fmt.qty(value)}${unit ? ` ${unit}` : ""}` : fmt.money(value, { decimals: false });
 
   return (
@@ -55,8 +55,8 @@ export default async function TargetsPage() {
                   <Progress value={Math.min(100, tg.percent)} className={cn(done && "[&>div]:bg-success")} />
                   <div className="flex justify-between text-sm">
                     <span>
-                      <span className="font-semibold">{show(tg.metric, tg.achieved, tg.unitShort)}</span>
-                      <span className="text-muted-foreground"> / {show(tg.metric, tg.targetValue, tg.unitShort)}</span>
+                      <span className="font-semibold">{show(tg.metric, tg.achieved, fmt.unit(tg.unitShort, tg.unitBn))}</span>
+                      <span className="text-muted-foreground"> / {show(tg.metric, tg.targetValue, fmt.unit(tg.unitShort, tg.unitBn))}</span>
                     </span>
                     <span className="font-medium tabular-nums">{tg.percent}%</span>
                   </div>

@@ -71,7 +71,7 @@ export function ProductPicker({ products, value, onChange, warehouseId, id, "ari
                   </span>
                   {warehouseId && (
                     <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-                      {fmt.qty(p.stock[warehouseId] ?? 0)} {p.unitShort}
+                      {fmt.qty(p.stock[warehouseId] ?? 0)} {fmt.unit(p.unitShort, p.unitBn)}
                     </span>
                   )}
                 </CommandItem>

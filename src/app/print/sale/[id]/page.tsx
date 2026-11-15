@@ -14,7 +14,7 @@ export default async function PrintSalePage({ params, searchParams }: PageProps<
   const [sale, t, fmt] = await Promise.all([getSale(ctx, id), getTranslations("print"), getFormat()]);
   const customerName = sale.customer ? fmt.name(sale.customer) : sale.walkInName || t("walkIn");
   const phone = sale.customer?.phone ?? sale.walkInPhone;
-  const unitLabel = (i: (typeof sale.items)[number]) => (fmt.locale === "bn" && i.unitBn) || i.unit;
+  const unitLabel = (i: (typeof sale.items)[number]) => fmt.unit(i.unit, i.unitBn);
 
   return (
     <PrintShell

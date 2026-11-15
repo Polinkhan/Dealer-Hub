@@ -130,7 +130,7 @@ export default async function SalePage({ params }: PageProps<"/sales/[id]">) {
                 id: i.id,
                 name: fmt.name({ name: i.productName, nameBn: i.productNameBn }),
                 qty: i.qty,
-                unit: i.unit,
+                unit: fmt.unit(i.unit, i.unitBn),
                 unitPrice: i.unitPrice,
                 lineTotal: i.lineTotal,
                 extra: i.unitCost !== null ? <MoneyText value={i.unitCost} className="text-muted-foreground" /> : undefined,

@@ -14,7 +14,8 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force && prisma generate && prisma db seed",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:demo": "tsx --conditions=react-server prisma/seed-demo.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",

@@ -58,7 +58,7 @@ export default async function StockPage({ searchParams }: PageProps<"/stock">) {
       cell: (r) => (
         <div className="flex items-center justify-end gap-2">
           {r.isLow && <Badge variant="destructive">{t("products.low")}</Badge>}
-          <QtyText value={r.total} unit={r.unitShort} className="font-semibold" />
+          <QtyText value={r.total} unit={fmt.unit(r.unitShort, r.unitBn)} className="font-semibold" />
         </div>
       ),
     },

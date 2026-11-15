@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { useFormat } from "@/hooks/use-format";
 import { DataTable, type Column } from "@/components/shared/data-table";
 import { MoneyText, QtyText } from "@/components/shared/money-text";
 import type { GroupRow } from "../service";
@@ -20,10 +21,11 @@ export function GroupTable({
   totals: { amount: number; cost?: number | null; margin?: number | null };
 }) {
   const t = useTranslations();
+  const fmt = useFormat();
   const columns: Column<GroupRow>[] = [
     { key: "label", header: labelHeader, cell: (r) => <span className="font-medium">{labelOf(r)}</span> },
     { key: "count", header: t("reports.count"), align: "right", hideOnMobile: true, cell: (r) => r.count },
-    ...(showQty ? [{ key: "qty", header: t("common.qty"), align: "right" as const, cell: (r: GroupRow) => (r.qty !== null ? <QtyText value={r.qty} unit={r.unit} /> : "—") }] : []),
+    ...(showQty ? [{ key: "qty", header: t("common.qty"), align: "right" as const, cell: (r: GroupRow) => (r.qty !== null ? <QtyText value={r.qty} unit={fmt.unit(r.unit, r.unitBn)} /> : "—") }] : []),
     { key: "amount", header: t("common.amount"), align: "right", cell: (r) => <MoneyText value={r.amount} />, footer: <MoneyText value={totals.amount} /> },
     ...(showMargin
       ? [

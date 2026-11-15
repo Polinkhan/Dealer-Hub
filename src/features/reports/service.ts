@@ -144,6 +144,7 @@ export interface GroupRow {
   count: number;
   qty: number | null;
   unit: string | null;
+  unitBn?: string | null;
   amount: number;
   cost: number | null;
   margin: number | null;
@@ -158,7 +159,7 @@ export async function salesReport(ctx: Ctx, range: Range, group: SalesGroup) {
     include: {
       customer: { select: { id: true, name: true, nameBn: true } },
       salesman: { select: { id: true, name: true, nameBn: true } },
-      items: { include: { product: { select: { id: true, name: true, nameBn: true, unit: { select: { shortName: true } } } } } },
+      items: { include: { product: { select: { id: true, name: true, nameBn: true, unit: { select: { shortName: true, nameBn: true } } } } } },
     },
   });
   const map = new Map<string, GroupRow>();
@@ -184,7 +185,7 @@ export async function salesReport(ctx: Ctx, range: Range, group: SalesGroup) {
         const share = sub > 0 ? Math.round((fromBig(i.lineTotal) * fromBig(s.discount)) / sub) : 0;
         bump(
           i.product.id,
-          { key: i.product.id, label: i.product.name, labelBn: i.product.nameBn, unit: i.product.unit.shortName },
+          { key: i.product.id, label: i.product.name, labelBn: i.product.nameBn, unit: i.product.unit.shortName, unitBn: i.product.unit.nameBn },
           fromBig(i.lineTotal) - share,
           costOf(i.qty, i.unitCost),
           i.qty,
@@ -225,14 +226,14 @@ export async function purchasesReport(ctx: Ctx, range: Range, group: PurchaseGro
     where: { businessId: ctx.businessId, status: "ACTIVE", date: dateRangeWhere(range.from, range.to) },
     include: {
       supplier: { select: { id: true, name: true, nameBn: true } },
-      items: { include: { product: { select: { id: true, name: true, nameBn: true, unit: { select: { shortName: true } } } } } },
+      items: { include: { product: { select: { id: true, name: true, nameBn: true, unit: { select: { shortName: true, nameBn: true } } } } } },
     },
   });
   const map = new Map<string, GroupRow>();
   for (const p of purchases) {
     if (group === "product") {
       for (const i of p.items) {
-        const row = map.get(i.productId) ?? { key: i.productId, label: i.product.name, labelBn: i.product.nameBn, unit: i.product.unit.shortName, count: 0, qty: 0, amount: 0, cost: null, margin: null };
+        const row = map.get(i.productId) ?? { key: i.productId, label: i.product.name, labelBn: i.product.nameBn, unit: i.product.unit.shortName, unitBn: i.product.unit.nameBn, count: 0, qty: 0, amount: 0, cost: null, margin: null };
         row.count += 1;
         row.qty! += i.qty;
         row.amount += fromBig(i.lineTotal);
@@ -455,7 +456,7 @@ export async function dashboard(ctx: Ctx, today: string) {
 
   const products = await db.product.findMany({
     where: { id: { in: topItems.map((t) => t.productId) } },
-    select: { id: true, name: true, nameBn: true, unit: { select: { shortName: true } } },
+    select: { id: true, name: true, nameBn: true, unit: { select: { shortName: true, nameBn: true } } },
   });
   const productMap = new Map(products.map((p) => [p.id, p]));
 
@@ -473,6 +474,7 @@ export async function dashboard(ctx: Ctx, today: string) {
       name: productMap.get(t.productId)?.name ?? "",
       nameBn: productMap.get(t.productId)?.nameBn ?? null,
       unit: productMap.get(t.productId)?.unit.shortName ?? "",
+      unitBn: productMap.get(t.productId)?.unit.nameBn ?? null,
       qty: t._sum.qty ?? 0,
       amount: fromBig(t._sum.lineTotal),
     })),

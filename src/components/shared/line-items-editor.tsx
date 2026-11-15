@@ -143,7 +143,7 @@ export function LineItemsEditor<L extends EditorLine>({
                 />
                 {product && (
                   <p className={cn("px-1 text-xs text-muted-foreground", (short || tooMany) && "text-destructive")}>
-                    {inStock !== null && t("inStock", { qty: `${fmt.qty(inStock)} ${product.unitShort}` })}
+                    {inStock !== null && t("inStock", { qty: `${fmt.qty(inStock)} ${fmt.unit(product.unitShort, product.unitBn)}` })}
                     {max !== undefined && ` · max ${fmt.qty(max)}`}
                   </p>
                 )}
@@ -162,7 +162,7 @@ export function LineItemsEditor<L extends EditorLine>({
                     onChange={(qty) => update(index, { qty } as Partial<L>)}
                     allowDecimal={product?.allowDecimal ?? true}
                     allowNegative={signedQty}
-                    unit={product?.unitShort}
+                    unit={product ? fmt.unit(product.unitShort, product.unitBn) : undefined}
                     aria-invalid={!!err?.qty || short || tooMany}
                   />
                   <FormError message={err?.qty?.message} />

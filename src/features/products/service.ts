@@ -25,6 +25,7 @@ export interface ProductRow {
   unitId: string;
   unitName: string;
   unitShort: string;
+  unitBn: string | null;
   allowDecimal: boolean;
   salePrice: number;
   /** null when the viewer may not see costs */
@@ -60,7 +61,7 @@ export async function listProducts(ctx: Ctx, params: ListParams, filters: Produc
       category: { select: { name: true } },
       brand: { select: { name: true } },
       supplier: { select: { name: true } },
-      unit: { select: { name: true, shortName: true, allowDecimal: true } },
+      unit: { select: { name: true, nameBn: true, shortName: true, allowDecimal: true } },
     },
   });
   const stock = await getStockByProduct(db, ctx, { productIds: products.map((p) => p.id) });
@@ -82,6 +83,7 @@ export async function listProducts(ctx: Ctx, params: ListParams, filters: Produc
       unitId: p.unitId,
       unitName: p.unit.name,
       unitShort: p.unit.shortName,
+      unitBn: p.unit.nameBn,
       allowDecimal: p.unit.allowDecimal,
       salePrice: fromBig(p.salePrice),
       purchasePrice: showCost ? fromBig(p.purchasePrice) : null,
@@ -115,6 +117,7 @@ export interface ProductOption {
   nameBn: string | null;
   sku: string | null;
   unitShort: string;
+  unitBn: string | null;
   allowDecimal: boolean;
   salePrice: number;
   /** Default buy price; 0 when the viewer may not see costs. */
@@ -129,7 +132,7 @@ export async function productOptions(ctx: Ctx): Promise<ProductOption[]> {
   const products = await db.product.findMany({
     where: { businessId: ctx.businessId, isActive: true },
     orderBy: { name: "asc" },
-    include: { unit: { select: { shortName: true, allowDecimal: true } } },
+    include: { unit: { select: { shortName: true, nameBn: true, allowDecimal: true } } },
   });
   const levels = await getStockLevels(db, ctx);
   const warehouses = await db.warehouse.findMany({ where: { businessId: ctx.businessId }, select: { id: true } });
@@ -139,6 +142,7 @@ export async function productOptions(ctx: Ctx): Promise<ProductOption[]> {
     nameBn: p.nameBn,
     sku: p.sku,
     unitShort: p.unit.shortName,
+    unitBn: p.unit.nameBn,
     allowDecimal: p.unit.allowDecimal,
     salePrice: fromBig(p.salePrice),
     purchasePrice: showCost ? fromBig(p.purchasePrice) : 0,
