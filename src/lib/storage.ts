@@ -5,9 +5,12 @@ import path from "node:path";
 /**
  * Uploaded files live in ./storage (git-ignored), not in /public: Next.js
  * only serves public files that existed at build time. Route handlers
- * stream them back (see src/app/api/logo/route.ts).
+ * stream them back (see src/app/api/logo/route.ts). On a server, set
+ * STORAGE_DIR to a folder outside the release so uploads survive deploys.
  */
-export const STORAGE_DIR = path.join(process.cwd(), "storage");
+export const STORAGE_DIR = process.env.STORAGE_DIR
+  ? path.resolve(process.env.STORAGE_DIR)
+  : path.join(process.cwd(), "storage");
 
 const IMAGE_TYPES: Record<string, string> = {
   "image/png": "png",

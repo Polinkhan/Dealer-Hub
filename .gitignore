@@ -54,3 +54,6 @@ next-env.d.ts
 
 # uploaded files (logo)
 /storage
+
+# deploy bundle (scripts/package-release.sh)
+/release

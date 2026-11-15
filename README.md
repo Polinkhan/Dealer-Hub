@@ -70,9 +70,15 @@ Uploaded logos live in `storage/` (git-ignored). Back that folder up too.
 
 ### Running for the shop
 
-`pnpm build && pnpm start` on the shop PC; other devices on the same network
-open `http://<pc-ip>:3000`. The session cookie is `Secure` in production, so
-either serve over HTTPS or set `INSECURE_COOKIES=1` for a plain-HTTP LAN.
+On a VPS: push to `main` and GitHub Actions builds it and deploys it (pm2
+behind nginx, with automatic database backups and rollback). The VPS never
+builds, so 1 GB of RAM is enough. One-time setup is in
+[docs/DEPLOY.md](docs/DEPLOY.md).
+
+On a shop PC instead: `pnpm build && pnpm start`. Other devices on the same
+network open `http://<pc-ip>:3000`. The session cookie is `Secure` in
+production, so either serve over HTTPS or set `INSECURE_COOKIES=1` for a
+plain-HTTP LAN.
 
 ## Roles
 
@@ -201,3 +207,10 @@ tests/                      Vitest, against a real SQLite file
 - **Uploaded logos are stored in `storage/`** and served by a route handler,
   because Next.js only serves `public/` files that existed at build time.
 - The stock report is the Stock page itself (it has CSV export and print).
+- **`output: "standalone"`** in `next.config.ts`, so GitHub can build a small
+  self-contained server for the VPS. `pnpm start` still works and only prints
+  a warning about it.
+- **Migrations on the server use `scripts/migrate.mjs`, not the Prisma CLI.**
+  The CLI and its engines are about 150 MB. The script writes the same
+  `_prisma_migrations` rows, so `prisma migrate status` still works against
+  the production database.

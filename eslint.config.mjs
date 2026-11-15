@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated Prisma client
     "src/generated/**",
+    // Deploy bundle made by scripts/package-release.sh
+    "release/**",
   ]),
 ]);
 
