@@ -181,8 +181,16 @@
     "invalid": "সঠিক মান নয়"
   },
   "enums": {
-    "role": { "OWNER": "মালিক", "MANAGER": "ম্যানেজার", "STAFF": "কর্মচারী" },
-    "partyKind": { "CUSTOMER": "ক্রেতা", "SUPPLIER": "সরবরাহকারী", "BOTH": "ক্রেতা ও সরবরাহকারী" },
+    "role": {
+      "OWNER": "মালিক",
+      "MANAGER": "ম্যানেজার",
+      "STAFF": "কর্মচারী"
+    },
+    "partyKind": {
+      "CUSTOMER": "ক্রেতা",
+      "SUPPLIER": "সরবরাহকারী",
+      "BOTH": "ক্রেতা ও সরবরাহকারী"
+    },
     "customerType": {
       "RETAILER": "খুচরা বিক্রেতা",
       "CONTRACTOR": "ঠিকাদার",
@@ -190,17 +198,36 @@
       "SUB_DEALER": "সাব-ডিলার",
       "OTHER": "অন্যান্য"
     },
-    "docStatus": { "ACTIVE": "সক্রিয়", "CANCELLED": "বাতিল" },
-    "paymentStatus": { "CLEARED": "নগদায়িত", "PENDING": "অপেক্ষমাণ", "BOUNCED": "ফেরত (বাউন্স)", "CANCELLED": "বাতিল" },
+    "docStatus": {
+      "ACTIVE": "সক্রিয়",
+      "CANCELLED": "বাতিল"
+    },
+    "paymentStatus": {
+      "CLEARED": "নগদায়িত",
+      "PENDING": "অপেক্ষমাণ",
+      "BOUNCED": "ফেরত (বাউন্স)",
+      "CANCELLED": "বাতিল"
+    },
     "paymentMethod": {
       "CASH": "নগদ",
       "BANK_TRANSFER": "ব্যাংক ট্রান্সফার",
       "CHEQUE": "চেক",
       "MOBILE_BANKING": "মোবাইল ব্যাংকিং"
     },
-    "paymentDirection": { "IN": "গৃহীত", "OUT": "প্রদত্ত" },
-    "accountType": { "CASH": "নগদ", "BANK": "ব্যাংক", "MOBILE": "মোবাইল ব্যাংকিং" },
-    "adjustmentType": { "OPENING": "প্রারম্ভিক মজুদ", "DAMAGE": "নষ্ট", "ADJUSTMENT": "সমন্বয়" },
+    "paymentDirection": {
+      "IN": "গৃহীত",
+      "OUT": "প্রদত্ত"
+    },
+    "accountType": {
+      "CASH": "নগদ",
+      "BANK": "ব্যাংক",
+      "MOBILE": "মোবাইল ব্যাংকিং"
+    },
+    "adjustmentType": {
+      "OPENING": "প্রারম্ভিক মজুদ",
+      "DAMAGE": "নষ্ট",
+      "ADJUSTMENT": "সমন্বয়"
+    },
     "stockMovementType": {
       "OPENING": "প্রারম্ভিক",
       "PURCHASE": "ক্রয়",
@@ -237,11 +264,28 @@
       "PURCHASE_COST": "পরিবহন ও শ্রমিক",
       "INCENTIVE": "প্রণোদনা গ্রহণ"
     },
-    "ownerTxnType": { "CAPITAL": "মূলধন জমা", "DRAWING": "উত্তোলন" },
-    "incentiveType": { "COMMISSION": "কমিশন", "TARGET_BONUS": "টার্গেট বোনাস", "OTHER": "অন্যান্য" },
-    "incentiveSettlement": { "LEDGER_CREDIT": "কোম্পানির হিসাবে জমা", "MONEY_RECEIVED": "টাকা পাওয়া গেছে" },
-    "targetMetric": { "QUANTITY": "পরিমাণ", "AMOUNT": "টাকা" },
-    "memoStatus": { "PAID": "পরিশোধিত", "PARTIAL": "আংশিক", "DUE": "বাকি" },
+    "ownerTxnType": {
+      "CAPITAL": "মূলধন জমা",
+      "DRAWING": "উত্তোলন"
+    },
+    "incentiveType": {
+      "COMMISSION": "কমিশন",
+      "TARGET_BONUS": "টার্গেট বোনাস",
+      "OTHER": "অন্যান্য"
+    },
+    "incentiveSettlement": {
+      "LEDGER_CREDIT": "কোম্পানির হিসাবে জমা",
+      "MONEY_RECEIVED": "টাকা পাওয়া গেছে"
+    },
+    "targetMetric": {
+      "QUANTITY": "পরিমাণ",
+      "AMOUNT": "টাকা"
+    },
+    "memoStatus": {
+      "PAID": "পরিশোধিত",
+      "PARTIAL": "আংশিক",
+      "DUE": "বাকি"
+    },
     "rangePreset": {
       "today": "আজ",
       "yesterday": "গতকাল",
@@ -250,5 +294,172 @@
       "lastMonth": "গত মাস",
       "thisFiscalYear": "এই অর্থবছর"
     }
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "description": "ব্যবসার তথ্য, ব্যবহারকারী এবং সফটওয়্যারে ব্যবহৃত তালিকা।",
+    "tabs": {
+      "business": "ব্যবসা",
+      "users": "ব্যবহারকারী",
+      "areas": "এলাকা",
+      "units": "একক",
+      "categories": "ক্যাটাগরি",
+      "brands": "ব্র্যান্ড",
+      "warehouses": "গুদাম",
+      "expenseCategories": "খরচের খাত",
+      "auditLog": "অডিট লগ"
+    },
+    "addItem": "{item} যোগ করুন",
+    "editItem": "{item} সম্পাদনা",
+    "usage": "ব্যবহৃত",
+    "default": "ডিফল্ট",
+    "virtual": "ভার্চুয়াল",
+    "shortName": "সংক্ষিপ্ত নাম",
+    "shortNameHint": "পরিমাণের পরে দেখাবে, যেমন ব্যাগ, কেজি।",
+    "allowDecimal": "দশমিক পরিমাণ চলবে",
+    "decimalOk": "দশমিক চলে",
+    "isDefault": "ডিফল্ট গুদাম",
+    "logo": "লোগো",
+    "logoHint": "PNG, JPG বা WebP, সর্বোচ্চ ১ MB। মেমো ও রসিদে ছাপা হবে।",
+    "uploadLogo": "লোগো আপলোড",
+    "logoInvalid": "সর্বোচ্চ ১ MB এর PNG, JPG বা WebP ছবি দিন।",
+    "logoForbidden": "শুধু মালিক লোগো বদলাতে পারেন।",
+    "profile": "ব্যবসার তথ্য",
+    "profileHint": "প্রতিটি মেমো, চালান ও রসিদের উপরে ছাপা হয়।",
+    "businessName": "ব্যবসার নাম",
+    "businessNameBn": "ব্যবসার নাম (বাংলা)",
+    "ownerName": "মালিকের নাম",
+    "email": "ইমেইল",
+    "tradeLicenseNo": "ট্রেড লাইসেন্স নং",
+    "binNo": "BIN নং",
+    "addressBn": "ঠিকানা (বাংলা)",
+    "memo": "মেমোর নিচের লেখা",
+    "memoHint": "মেমোর নিচে ছাপা একটি ছোট নোট।",
+    "memoFooter": "নিচের লেখা (ইংরেজি)",
+    "memoFooterBn": "নিচের লেখা (বাংলা)",
+    "documents": "ডকুমেন্ট ও মজুদ",
+    "documentsHint": "ডকুমেন্ট নম্বরের শুরুর অংশ, যেমন INV-2026-00001। খালি রাখলে ডিফল্ট।",
+    "docKeys": {
+      "SALE": "বিক্রয় মেমো",
+      "PURCHASE": "ক্রয়",
+      "SALE_RETURN": "বিক্রয় ফেরত",
+      "PURCHASE_RETURN": "ক্রয় ফেরত",
+      "PAYMENT_IN": "টাকার রসিদ",
+      "PAYMENT_OUT": "পরিশোধ ভাউচার",
+      "EXPENSE": "খরচ",
+      "ACCOUNT_TRANSFER": "হিসাব স্থানান্তর",
+      "STOCK_TRANSFER": "মজুদ স্থানান্তর",
+      "STOCK_ADJUSTMENT": "মজুদ সমন্বয়"
+    },
+    "allowNegativeStock": "মজুদের বেশি বিক্রি করা যাবে",
+    "allowNegativeStockHint": "বন্ধ রাখা নিরাপদ: গুদামে যথেষ্ট না থাকলে মেমো হবে না।",
+    "role": "ভূমিকা",
+    "roleHint": "মালিক: সবকিছু। ম্যানেজার: দৈনিক কাজ, লাভ বা সেটিংস নয়। কর্মচারী: শুধু মেমো ও আদায়।",
+    "usernameHint": "অক্ষর, সংখ্যা, ডট, ড্যাশ। লগইনে ব্যবহার হয়।",
+    "passwordHint": "অন্তত ৬ অক্ষর।",
+    "newPassword": "নতুন পাসওয়ার্ড",
+    "addUser": "ব্যবহারকারী যোগ",
+    "editUser": "ব্যবহারকারী সম্পাদনা",
+    "resetPassword": "পাসওয়ার্ড রিসেট",
+    "usersHint": "যারা লগইন করতে পারেন। মুছে না ফেলে নিষ্ক্রিয় করুন।",
+    "audit": {
+      "time": "সময়",
+      "user": "ব্যবহারকারী",
+      "action": "কাজ",
+      "entity": "রেকর্ড",
+      "summary": "সারাংশ"
+    }
+  },
+  "accounts": {
+    "totalBalance": "সব হিসাবে মোট",
+    "addAccount": "হিসাব যোগ",
+    "editAccount": "হিসাব সম্পাদনা",
+    "bankName": "ব্যাংক",
+    "branch": "শাখা",
+    "accountNo": "হিসাব নং",
+    "provider": "প্রদানকারী",
+    "mobileNo": "ওয়ালেট নম্বর",
+    "openingHint": "শুরুর তারিখে এই হিসাবে যত টাকা ছিল।",
+    "openingDate": "শুরুর তারিখ",
+    "isDefault": "ডিফল্ট হিসাব",
+    "isDefaultHint": "টাকা নেওয়া বা দেওয়ার সময় আগে থেকে বাছাই থাকবে।",
+    "transfer": "স্থানান্তর",
+    "transfers": "স্থানান্তরসমূহ",
+    "newTransfer": "এক হিসাব থেকে অন্য হিসাবে টাকা",
+    "newTransferHint": "যেমন নগদ টাকা ব্যাংকে জমা, বা বিকাশ ক্যাশ-আউট।",
+    "fromAccount": "যে হিসাব থেকে",
+    "toAccount": "যে হিসাবে",
+    "transferNoteHint": "যেমন জমা স্লিপ নং",
+    "in": "জমা",
+    "out": "খরচ"
+  },
+  "products": {
+    "description": "যা কেনেন ও বিক্রি করেন, দাম ও মজুদসহ।",
+    "add": "পণ্য যোগ",
+    "edit": "পণ্য সম্পাদনা",
+    "sku": "কোড / SKU",
+    "skuHint": "ঐচ্ছিক ছোট কোড, যেমন CRN-PCC-50।",
+    "category": "ক্যাটাগরি",
+    "brand": "ব্র্যান্ড",
+    "supplier": "সরবরাহকারী কোম্পানি",
+    "purchasePrice": "ক্রয়মূল্য",
+    "salePrice": "বিক্রয়মূল্য",
+    "perUnit": "প্রতি একক।",
+    "avgCost": "গড় খরচ",
+    "stock": "মজুদ",
+    "stockValue": "মজুদের মূল্য",
+    "low": "কম",
+    "lowStockLevel": "কম মজুদের সতর্কতা",
+    "lowStockHint": "মজুদ এই পরিমাণে নামলে সতর্ক করবে। ০ = সতর্কতা নেই।",
+    "inactiveHint": "নিষ্ক্রিয় পণ্য নতুন মেমোতে দেখাবে না।",
+    "searchHint": "নাম বা কোড খুঁজুন…",
+    "allCategories": "সব ক্যাটাগরি",
+    "allBrands": "সব ব্র্যান্ড",
+    "anyStock": "যেকোনো মজুদ",
+    "lowOnly": "শুধু কম মজুদ"
+  },
+  "parties": {
+    "kind": "রেকর্ডের ধরন",
+    "altPhone": "অন্য ফোন",
+    "contactPerson": "যোগাযোগের ব্যক্তি",
+    "area": "এলাকা",
+    "customerTerms": "ক্রেতার তথ্য",
+    "customerType": "ক্রেতার ধরন",
+    "nid": "এনআইডি নং",
+    "creditLimit": "বাকির সীমা",
+    "creditLimitHint": "সর্বোচ্চ যত বাকি রাখা যাবে। ০ = সীমা নেই।",
+    "creditDays": "বাকির দিন",
+    "creditDaysHint": "পরিশোধের জন্য যত দিন। এরপর মেয়াদোত্তীর্ণ দেখাবে।",
+    "companyDetails": "কোম্পানির তথ্য",
+    "dealerCode": "আমাদের ডিলার কোড",
+    "dealerCodeHint": "কোম্পানি আপনাকে যে কোড দিয়েছে।",
+    "securityDeposit": "জামানত",
+    "securityDepositHint": "কোম্পানির কাছে জমা টাকা (তথ্যের জন্য)।",
+    "officerName": "কোম্পানির কর্মকর্তা",
+    "officerPhone": "কর্মকর্তার ফোন",
+    "openingHint": "সফটওয়্যার চালুর সময় যে দেনা-পাওনা ছিল।",
+    "theyOweUs": "তারা আমাদের দেবে",
+    "weOweThem": "আমরা তাদের দেব",
+    "advanceWithThem": "তাদের কাছে আমাদের অগ্রিম",
+    "addCustomer": "ক্রেতা যোগ",
+    "addSupplier": "সরবরাহকারী যোগ",
+    "due": "ব্যালেন্স",
+    "supplierBalance": "ব্যালেন্স",
+    "overdue": "মেয়াদোত্তীর্ণ",
+    "totalDueOnPage": "এই পাতায় মোট",
+    "totalBalanceOnPage": "এই পাতায় মোট",
+    "searchHint": "নাম, ফোন বা কোড খুঁজুন…",
+    "allAreas": "সব এলাকা",
+    "allTypes": "সব ধরন",
+    "anyBalance": "যেকোনো ব্যালেন্স",
+    "withDue": "বাকি আছে",
+    "weOwe": "আমাদের দেনা",
+    "daysCredit": "{days} দিনের বাকি",
+    "aging": "বয়স অনুযায়ী বাকি",
+    "days": "{range} দিন",
+    "ledger": "খতিয়ান",
+    "printStatement": "স্টেটমেন্ট প্রিন্ট",
+    "debit": "ডেবিট",
+    "credit": "ক্রেডিট"
   }
 }

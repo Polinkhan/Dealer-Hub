@@ -10,7 +10,7 @@ import {
   type FieldPath,
   type FieldValues,
 } from "react-hook-form";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 /** Shows a validation message; "v.xxx" messages are translation keys under `validation`. */
@@ -59,20 +59,31 @@ export function FormField<T extends FieldValues, N extends FieldPath<T>>({
     <Controller
       control={control}
       name={name}
-      render={({ field, fieldState }) => (
-        <Field data-invalid={fieldState.invalid} orientation={orientation} className={className}>
-          {label && orientation === "vertical" && (
-            <FieldLabel htmlFor={id}>
-              {label}
-              {required && <span className="text-destructive">*</span>}
-            </FieldLabel>
-          )}
-          {children({ ...field, id, "aria-invalid": fieldState.invalid }, fieldState)}
-          {label && orientation === "horizontal" && <FieldLabel htmlFor={id}>{label}</FieldLabel>}
-          {description && <FieldDescription>{description}</FieldDescription>}
-          <FormError message={fieldState.error?.message} />
-        </Field>
-      )}
+      render={({ field, fieldState }) =>
+        orientation === "horizontal" ? (
+          // Switch/checkbox first, then label and hint stacked beside it.
+          <Field data-invalid={fieldState.invalid} orientation="horizontal" className={className}>
+            {children({ ...field, id, "aria-invalid": fieldState.invalid }, fieldState)}
+            <FieldContent>
+              {label && <FieldLabel htmlFor={id}>{label}</FieldLabel>}
+              {description && <FieldDescription>{description}</FieldDescription>}
+              <FormError message={fieldState.error?.message} />
+            </FieldContent>
+          </Field>
+        ) : (
+          <Field data-invalid={fieldState.invalid} orientation="vertical" className={className}>
+            {label && (
+              <FieldLabel htmlFor={id}>
+                {label}
+                {required && <span className="text-destructive">*</span>}
+              </FieldLabel>
+            )}
+            {children({ ...field, id, "aria-invalid": fieldState.invalid }, fieldState)}
+            {description && <FieldDescription>{description}</FieldDescription>}
+            <FormError message={fieldState.error?.message} />
+          </Field>
+        )
+      }
     />
   );
 }

@@ -181,8 +181,16 @@
     "invalid": "Invalid value"
   },
   "enums": {
-    "role": { "OWNER": "Owner", "MANAGER": "Manager", "STAFF": "Staff" },
-    "partyKind": { "CUSTOMER": "Customer", "SUPPLIER": "Supplier", "BOTH": "Customer & supplier" },
+    "role": {
+      "OWNER": "Owner",
+      "MANAGER": "Manager",
+      "STAFF": "Staff"
+    },
+    "partyKind": {
+      "CUSTOMER": "Customer",
+      "SUPPLIER": "Supplier",
+      "BOTH": "Customer & supplier"
+    },
     "customerType": {
       "RETAILER": "Retailer",
       "CONTRACTOR": "Contractor",
@@ -190,17 +198,36 @@
       "SUB_DEALER": "Sub-dealer",
       "OTHER": "Other"
     },
-    "docStatus": { "ACTIVE": "Active", "CANCELLED": "Cancelled" },
-    "paymentStatus": { "CLEARED": "Cleared", "PENDING": "Pending", "BOUNCED": "Bounced", "CANCELLED": "Cancelled" },
+    "docStatus": {
+      "ACTIVE": "Active",
+      "CANCELLED": "Cancelled"
+    },
+    "paymentStatus": {
+      "CLEARED": "Cleared",
+      "PENDING": "Pending",
+      "BOUNCED": "Bounced",
+      "CANCELLED": "Cancelled"
+    },
     "paymentMethod": {
       "CASH": "Cash",
       "BANK_TRANSFER": "Bank transfer",
       "CHEQUE": "Cheque",
       "MOBILE_BANKING": "Mobile banking"
     },
-    "paymentDirection": { "IN": "Received", "OUT": "Paid" },
-    "accountType": { "CASH": "Cash", "BANK": "Bank", "MOBILE": "Mobile banking" },
-    "adjustmentType": { "OPENING": "Opening stock", "DAMAGE": "Damage", "ADJUSTMENT": "Adjustment" },
+    "paymentDirection": {
+      "IN": "Received",
+      "OUT": "Paid"
+    },
+    "accountType": {
+      "CASH": "Cash",
+      "BANK": "Bank",
+      "MOBILE": "Mobile banking"
+    },
+    "adjustmentType": {
+      "OPENING": "Opening stock",
+      "DAMAGE": "Damage",
+      "ADJUSTMENT": "Adjustment"
+    },
     "stockMovementType": {
       "OPENING": "Opening",
       "PURCHASE": "Purchase",
@@ -237,11 +264,28 @@
       "PURCHASE_COST": "Transport & labour",
       "INCENTIVE": "Incentive received"
     },
-    "ownerTxnType": { "CAPITAL": "Capital in", "DRAWING": "Drawing out" },
-    "incentiveType": { "COMMISSION": "Commission", "TARGET_BONUS": "Target bonus", "OTHER": "Other" },
-    "incentiveSettlement": { "LEDGER_CREDIT": "Credited to company account", "MONEY_RECEIVED": "Money received" },
-    "targetMetric": { "QUANTITY": "Quantity", "AMOUNT": "Amount" },
-    "memoStatus": { "PAID": "Paid", "PARTIAL": "Partial", "DUE": "Due" },
+    "ownerTxnType": {
+      "CAPITAL": "Capital in",
+      "DRAWING": "Drawing out"
+    },
+    "incentiveType": {
+      "COMMISSION": "Commission",
+      "TARGET_BONUS": "Target bonus",
+      "OTHER": "Other"
+    },
+    "incentiveSettlement": {
+      "LEDGER_CREDIT": "Credited to company account",
+      "MONEY_RECEIVED": "Money received"
+    },
+    "targetMetric": {
+      "QUANTITY": "Quantity",
+      "AMOUNT": "Amount"
+    },
+    "memoStatus": {
+      "PAID": "Paid",
+      "PARTIAL": "Partial",
+      "DUE": "Due"
+    },
     "rangePreset": {
       "today": "Today",
       "yesterday": "Yesterday",
@@ -250,5 +294,172 @@
       "lastMonth": "Last month",
       "thisFiscalYear": "This fiscal year"
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Business profile, users and the lists used across the app.",
+    "tabs": {
+      "business": "Business",
+      "users": "Users",
+      "areas": "Areas",
+      "units": "Units",
+      "categories": "Categories",
+      "brands": "Brands",
+      "warehouses": "Godowns",
+      "expenseCategories": "Expense categories",
+      "auditLog": "Audit log"
+    },
+    "addItem": "Add to {item}",
+    "editItem": "Edit {item}",
+    "usage": "Used by",
+    "default": "Default",
+    "virtual": "Virtual",
+    "shortName": "Short name",
+    "shortNameHint": "Shown after quantities, e.g. bag, kg.",
+    "allowDecimal": "Allow decimal quantities",
+    "decimalOk": "decimals ok",
+    "isDefault": "Default godown",
+    "logo": "Logo",
+    "logoHint": "PNG, JPG or WebP up to 1 MB. Printed on memos and receipts.",
+    "uploadLogo": "Upload logo",
+    "logoInvalid": "Choose a PNG, JPG or WebP image up to 1 MB.",
+    "logoForbidden": "Only the owner can change the logo.",
+    "profile": "Business profile",
+    "profileHint": "Printed at the top of every memo, challan and receipt.",
+    "businessName": "Business name",
+    "businessNameBn": "Business name (Bangla)",
+    "ownerName": "Owner name",
+    "email": "Email",
+    "tradeLicenseNo": "Trade licence no.",
+    "binNo": "BIN no.",
+    "addressBn": "Address (Bangla)",
+    "memo": "Memo footer",
+    "memoHint": "A short note printed at the bottom of memos.",
+    "memoFooter": "Footer (English)",
+    "memoFooterBn": "Footer (Bangla)",
+    "documents": "Documents and stock",
+    "documentsHint": "Prefixes for document numbers, e.g. INV-2026-00001. Leave blank for the default.",
+    "docKeys": {
+      "SALE": "Sale memo",
+      "PURCHASE": "Purchase",
+      "SALE_RETURN": "Sale return",
+      "PURCHASE_RETURN": "Purchase return",
+      "PAYMENT_IN": "Money receipt",
+      "PAYMENT_OUT": "Payment voucher",
+      "EXPENSE": "Expense",
+      "ACCOUNT_TRANSFER": "Account transfer",
+      "STOCK_TRANSFER": "Stock transfer",
+      "STOCK_ADJUSTMENT": "Stock adjustment"
+    },
+    "allowNegativeStock": "Allow selling more than stock",
+    "allowNegativeStockHint": "Off is safer: a memo is refused when the godown doesn't have enough.",
+    "role": "Role",
+    "roleHint": "Owner: everything. Manager: daily work, no profit or settings. Staff: memos and collections only.",
+    "usernameHint": "Letters, numbers, dot, dash. Used to sign in.",
+    "passwordHint": "At least 6 characters.",
+    "newPassword": "New password",
+    "addUser": "Add user",
+    "editUser": "Edit user",
+    "resetPassword": "Reset password",
+    "usersHint": "People who can sign in. Deactivate instead of deleting.",
+    "audit": {
+      "time": "Time",
+      "user": "User",
+      "action": "Action",
+      "entity": "Record",
+      "summary": "Summary"
+    }
+  },
+  "accounts": {
+    "totalBalance": "Total in all accounts",
+    "addAccount": "Add account",
+    "editAccount": "Edit account",
+    "bankName": "Bank",
+    "branch": "Branch",
+    "accountNo": "Account no.",
+    "provider": "Provider",
+    "mobileNo": "Wallet number",
+    "openingHint": "Money in this account on the opening date.",
+    "openingDate": "Opening date",
+    "isDefault": "Default account",
+    "isDefaultHint": "Pre-selected when receiving or paying money.",
+    "transfer": "Transfer",
+    "transfers": "Transfers",
+    "newTransfer": "Move money between accounts",
+    "newTransferHint": "For example cash deposited into the bank, or bKash cash-out.",
+    "fromAccount": "From account",
+    "toAccount": "To account",
+    "transferNoteHint": "e.g. Deposit slip no.",
+    "in": "In",
+    "out": "Out"
+  },
+  "products": {
+    "description": "Everything you buy and sell, with prices and stock.",
+    "add": "Add product",
+    "edit": "Edit product",
+    "sku": "Code / SKU",
+    "skuHint": "Optional short code, e.g. CRN-PCC-50.",
+    "category": "Category",
+    "brand": "Brand",
+    "supplier": "Supplier company",
+    "purchasePrice": "Buy price",
+    "salePrice": "Sell price",
+    "perUnit": "Per unit.",
+    "avgCost": "Avg. cost",
+    "stock": "Stock",
+    "stockValue": "Stock value",
+    "low": "Low",
+    "lowStockLevel": "Low-stock alert at",
+    "lowStockHint": "Warn when stock falls to this level. 0 = no alert.",
+    "inactiveHint": "Inactive products are hidden from new memos.",
+    "searchHint": "Search name or code…",
+    "allCategories": "All categories",
+    "allBrands": "All brands",
+    "anyStock": "Any stock",
+    "lowOnly": "Low stock only"
+  },
+  "parties": {
+    "kind": "Record type",
+    "altPhone": "Other phone",
+    "contactPerson": "Contact person",
+    "area": "Area",
+    "customerTerms": "Customer details",
+    "customerType": "Customer type",
+    "nid": "NID no.",
+    "creditLimit": "Credit limit",
+    "creditLimitHint": "Maximum due allowed. 0 = no limit.",
+    "creditDays": "Credit days",
+    "creditDaysHint": "Days allowed to pay. Marks the customer overdue after this.",
+    "companyDetails": "Company details",
+    "dealerCode": "Our dealer code",
+    "dealerCodeHint": "The code this company gave you.",
+    "securityDeposit": "Security deposit",
+    "securityDepositHint": "Money held by the company (for reference).",
+    "officerName": "Company officer",
+    "officerPhone": "Officer phone",
+    "openingHint": "What was owed when you started using the app.",
+    "theyOweUs": "They owe us",
+    "weOweThem": "We owe them",
+    "advanceWithThem": "Our advance with them",
+    "addCustomer": "Add customer",
+    "addSupplier": "Add supplier",
+    "due": "Balance",
+    "supplierBalance": "Balance",
+    "overdue": "Overdue",
+    "totalDueOnPage": "Total on this page",
+    "totalBalanceOnPage": "Total on this page",
+    "searchHint": "Search name, phone or code…",
+    "allAreas": "All areas",
+    "allTypes": "All types",
+    "anyBalance": "Any balance",
+    "withDue": "With due",
+    "weOwe": "We owe",
+    "daysCredit": "{days} days credit",
+    "aging": "Due by age",
+    "days": "{range} days",
+    "ledger": "Ledger",
+    "printStatement": "Print statement",
+    "debit": "Debit",
+    "credit": "Credit"
   }
 }
