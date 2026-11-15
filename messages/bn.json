@@ -172,7 +172,10 @@
     "customerHasPayments": "এই মেমোর সাথে টাকা নেওয়া হয়েছে, তাই ক্রেতা বদলানো যাবে না। আগে টাকার এন্ট্রি বাতিল করুন।",
     "returnNeedsCustomer": "কোন মেমো বা কোন ক্রেতার কাছ থেকে পণ্য ফেরত এসেছে তা বাছুন।",
     "walkInRefundFull": "ওয়াক-ইন ফেরতে এখনই পুরো টাকা ফেরত দিতে হবে।",
-    "stockWouldGoNegative": "এতে {product} এর মজুদ {short} কম পড়বে। ওই পণ্য আগেই বিক্রি বা স্থানান্তর হয়েছে।"
+    "stockWouldGoNegative": "এতে {product} এর মজুদ {short} কম পড়বে। ওই পণ্য আগেই বিক্রি বা স্থানান্তর হয়েছে।",
+    "advanceUsed": "এই অগ্রিমের অংশ বেতন থেকে কাটা হয়েছে। আগে সেই বেতন বাতিল করুন।",
+    "salaryNegative": "নিট বেতন শূন্যের কম হতে পারে না।",
+    "periodOrder": "শেষের তারিখ শুরুর পরে হতে হবে।"
   },
   "validation": {
     "required": "আবশ্যক",
@@ -521,7 +524,15 @@
     "txnRefHint": "বিকাশ / ব্যাংক রেফারেন্স",
     "chequePendingHint": "চেক নগদায়িত হিসেবে চিহ্নিত করার পরেই হিসাবে ধরা হবে।",
     "receivedFrom": "যার কাছ থেকে",
-    "paidTo": "যাকে প্রদান"
+    "paidTo": "যাকে প্রদান",
+    "party": "পক্ষ",
+    "printReceipt": "রসিদ প্রিন্ট",
+    "totalIn": "গৃহীত",
+    "totalOut": "প্রদত্ত",
+    "searchHint": "নং, পক্ষ, চেক, লেনদেন আইডি…",
+    "allDirections": "আসা ও যাওয়া",
+    "allMethods": "সব পদ্ধতি",
+    "allAccounts": "সব হিসাব"
   },
   "purchases": {
     "new": "নতুন ক্রয়",
@@ -605,5 +616,84 @@
       "DAMAGE": "ভাঙা, ভেজা বা মেয়াদোত্তীর্ণ পণ্য বাদ দিন। নষ্টের পরিমাণ লিখুন।",
       "ADJUSTMENT": "গণনার পার্থক্য ঠিক করুন: বেশি পেলে +, কম হলে −।"
     }
+  },
+  "cheques": {
+    "pendingNet": "অপেক্ষমাণ (আসা − যাওয়া)",
+    "clear": "নগদায়িত",
+    "bounce": "বাউন্স",
+    "revert": "ফেরান",
+    "clearTitle": "চেক {number} নগদায়িত?",
+    "clearHint": "নিচের তারিখে টাকা হিসাবে ও পক্ষের ব্যালেন্সে যোগ হবে।",
+    "clearedOn": "নগদায়নের তারিখ",
+    "markCleared": "নগদায়িত চিহ্নিত করুন",
+    "bounceTitle": "চেক বাউন্স হয়েছে?",
+    "bounceHint": "কিছু হিসাবে যাবে না। পক্ষের পুরো টাকা বাকি থাকবে।",
+    "markBounced": "বাউন্স চিহ্নিত করুন",
+    "revertTitle": "চেক আবার অপেক্ষমাণ করবেন?",
+    "revertHint": "নগদায়নের এন্ট্রি মুছে যাবে।"
+  },
+  "expenses": {
+    "add": "খরচ যোগ",
+    "category": "খাত",
+    "paidFrom": "যে হিসাব থেকে",
+    "totalInRange": "এই সময়ে মোট",
+    "allCategories": "সব খাত"
+  },
+  "owner": {
+    "description": "ব্যবসায় দেওয়া টাকা ও ব্যবসা থেকে নেওয়া টাকা।",
+    "totalCapital": "জমা মূলধন",
+    "totalDrawing": "উত্তোলন",
+    "net": "নিট"
+  },
+  "staff": {
+    "add": "কর্মচারী যোগ",
+    "designation": "পদবি",
+    "designationHint": "যেমন ম্যানেজার, বিক্রয়কর্মী, চালক, শ্রমিক",
+    "monthlySalary": "মাসিক বেতন",
+    "joinDate": "যোগদান",
+    "login": "লগইন",
+    "loginHint": "ব্যবহারকারী যুক্ত করলে তার মেমোতে তিনি বিক্রয়কর্মী হিসেবে বাছাই থাকবেন।",
+    "advanceBalance": "বকেয়া অগ্রিম",
+    "monthlyPayroll": "মাসিক বেতন বিল",
+    "salarySheet": "বেতন শিট",
+    "giveAdvance": "অগ্রিম দিন",
+    "salaryHistory": "বেতনের ইতিহাস",
+    "advances": "অগ্রিম",
+    "month": "মাস",
+    "netPay": "নিট বেতন",
+    "advanceDeducted": "অগ্রিম কর্তন",
+    "basic": "বেতন",
+    "bonus": "বোনাস",
+    "deduction": "কর্তন",
+    "deductionHint": "অনুপস্থিতি বা জরিমানা।",
+    "advanceOutstanding": "বকেয়া অগ্রিম: {amount}",
+    "pay": "পরিশোধ",
+    "paySalaryFor": "বেতন: {name}, {month}",
+    "paidThisMonth": "পরিশোধিত",
+    "stillToPay": "বাকি"
+  },
+  "incentives": {
+    "received": "প্রণোদনা",
+    "targets": "টার্গেট",
+    "add": "প্রণোদনা যোগ",
+    "addTarget": "টার্গেট যোগ",
+    "targetTitle": "শিরোনাম",
+    "targetTitleHint": "যেমন নভেম্বর ২০২৬ টার্গেট",
+    "metric": "যেভাবে মাপা হবে",
+    "targetValue": "টার্গেট",
+    "onlyProduct": "শুধু এই পণ্য",
+    "onlyCategory": "শুধু এই ক্যাটাগরি",
+    "allProducts": "সব পণ্য",
+    "reward": "পুরস্কার",
+    "rewardHint": "যেমন টার্গেটের বেশি প্রতি ব্যাগে ৳৫",
+    "period": "সময়কাল",
+    "periodHint": "যেমন অক্টো ২০২৬",
+    "forTarget": "যে টার্গেটের জন্য",
+    "settlement": "কীভাবে দেওয়া হয়েছে",
+    "receivedInto": "যে হিসাবে এসেছে",
+    "totalInRange": "এই সময়ে মোট",
+    "targetsHint": "কোম্পানির টার্গেট ও আপনার ক্রয় থেকে কতদূর পৌঁছেছেন।",
+    "achieved": "অর্জিত",
+    "daysLeft": "{days} দিন বাকি"
   }
 }

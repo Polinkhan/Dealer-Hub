@@ -77,7 +77,7 @@ export function PaymentForm({ direction, accounts, party: fixedParty, saleId, pu
             fixedParty || initial ? (
               <div className="flex items-center justify-between rounded-md border px-3 py-2 text-sm">
                 <span className="font-medium">{party?.name}</span>
-                {party && <PartyBalance value={party.balance} side={side} />}
+                {party && fixedParty && <PartyBalance value={party.balance} side={side} />}
               </div>
             ) : (
               <PartyCombobox

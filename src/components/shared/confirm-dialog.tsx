@@ -25,6 +25,8 @@ interface ConfirmDialogProps {
   onConfirm: () => Promise<boolean | void> | boolean | void;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Extra content below the description (e.g. a date input). */
+  children?: ReactNode;
 }
 
 export function ConfirmDialog({
@@ -36,6 +38,7 @@ export function ConfirmDialog({
   onConfirm,
   open: openProp,
   onOpenChange,
+  children,
 }: ConfirmDialogProps) {
   const t = useTranslations("common");
   const [internalOpen, setInternalOpen] = useState(false);
@@ -54,6 +57,7 @@ export function ConfirmDialog({
           <AlertDialogTitle>{title ?? t("areYouSure")}</AlertDialogTitle>
           {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
         </AlertDialogHeader>
+        {children}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t("cancel")}</AlertDialogCancel>
           <AlertDialogAction

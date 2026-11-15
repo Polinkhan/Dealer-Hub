@@ -172,7 +172,10 @@
     "customerHasPayments": "Payments were taken with this memo, so its customer can't be changed. Cancel the payments first.",
     "returnNeedsCustomer": "Choose the memo or the customer the goods came from.",
     "walkInRefundFull": "A walk-in return must be refunded in full now.",
-    "stockWouldGoNegative": "This would leave {product} short by {short}. Those goods were already sold or moved."
+    "stockWouldGoNegative": "This would leave {product} short by {short}. Those goods were already sold or moved.",
+    "advanceUsed": "Part of this advance was already deducted from salary. Cancel that salary first.",
+    "salaryNegative": "Net pay can't be below zero.",
+    "periodOrder": "The end date must be after the start date."
   },
   "validation": {
     "required": "Required",
@@ -521,7 +524,15 @@
     "txnRefHint": "bKash / bank reference",
     "chequePendingHint": "A cheque counts only after you mark it cleared in Cheques.",
     "receivedFrom": "Received from",
-    "paidTo": "Paid to"
+    "paidTo": "Paid to",
+    "party": "Party",
+    "printReceipt": "Print receipt",
+    "totalIn": "Received",
+    "totalOut": "Paid",
+    "searchHint": "No., party, cheque, transaction ID…",
+    "allDirections": "In and out",
+    "allMethods": "All methods",
+    "allAccounts": "All accounts"
   },
   "purchases": {
     "new": "New purchase",
@@ -605,5 +616,84 @@
       "DAMAGE": "Broken, wet or expired goods to write off. Enter the quantity lost.",
       "ADJUSTMENT": "Fix a count difference: + if you found more, − if less."
     }
+  },
+  "cheques": {
+    "pendingNet": "Pending (in − out)",
+    "clear": "Cleared",
+    "bounce": "Bounced",
+    "revert": "Undo",
+    "clearTitle": "Cheque {number} cleared?",
+    "clearHint": "The money is added to the account and the party's balance on the date below.",
+    "clearedOn": "Cleared on",
+    "markCleared": "Mark cleared",
+    "bounceTitle": "Cheque bounced?",
+    "bounceHint": "Nothing is posted. The party still owes the full amount.",
+    "markBounced": "Mark bounced",
+    "revertTitle": "Put the cheque back to pending?",
+    "revertHint": "Any posting from clearing is removed."
+  },
+  "expenses": {
+    "add": "Add expense",
+    "category": "Category",
+    "paidFrom": "Paid from",
+    "totalInRange": "Total in this period",
+    "allCategories": "All categories"
+  },
+  "owner": {
+    "description": "Money you put into the business and money you took out.",
+    "totalCapital": "Capital put in",
+    "totalDrawing": "Taken out",
+    "net": "Net"
+  },
+  "staff": {
+    "add": "Add staff",
+    "designation": "Designation",
+    "designationHint": "e.g. Manager, Salesman, Driver, Labour",
+    "monthlySalary": "Monthly salary",
+    "joinDate": "Joined",
+    "login": "Login",
+    "loginHint": "Link a user so their memos pick them as salesman.",
+    "advanceBalance": "Advance due",
+    "monthlyPayroll": "Monthly payroll",
+    "salarySheet": "Salary sheet",
+    "giveAdvance": "Give advance",
+    "salaryHistory": "Salary history",
+    "advances": "Advances",
+    "month": "Month",
+    "netPay": "Net pay",
+    "advanceDeducted": "Advance deducted",
+    "basic": "Salary",
+    "bonus": "Bonus",
+    "deduction": "Deduction",
+    "deductionHint": "Absence or fines.",
+    "advanceOutstanding": "Outstanding advance: {amount}",
+    "pay": "Pay",
+    "paySalaryFor": "Salary: {name}, {month}",
+    "paidThisMonth": "Paid",
+    "stillToPay": "Still to pay"
+  },
+  "incentives": {
+    "received": "Incentives",
+    "targets": "Targets",
+    "add": "Add incentive",
+    "addTarget": "Add target",
+    "targetTitle": "Title",
+    "targetTitleHint": "e.g. November 2026 target",
+    "metric": "Measure by",
+    "targetValue": "Target",
+    "onlyProduct": "Only this product",
+    "onlyCategory": "Only this category",
+    "allProducts": "All products",
+    "reward": "Reward",
+    "rewardHint": "e.g. ৳5 per bag above target",
+    "period": "Period",
+    "periodHint": "e.g. Oct 2026",
+    "forTarget": "For target",
+    "settlement": "How it was given",
+    "receivedInto": "Received into",
+    "totalInRange": "Total in this period",
+    "targetsHint": "Company targets and how close you are, from your purchases.",
+    "achieved": "Achieved",
+    "daysLeft": "{days} days left"
   }
 }
