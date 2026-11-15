@@ -1,0 +1,1050 @@
+// Dealer Hub data model.
+//
+// Conventions (see docs/PLAN.md section 4):
+// - Money is BigInt paisa (৳1 = 100). Quantity is Int milli-units (1 bag = 1000).
+// - Every top-level record carries businessId (tenant scope). Line-item tables
+//   are scoped through their parent document.
+// - Balances are never stored. They are aggregated from the three ledgers:
+//   StockMovement, PartyLedgerEntry and AccountEntry.
+// - Documents are never hard-deleted; they are CANCELLED and their ledger rows
+//   removed.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  OWNER
+  MANAGER
+  STAFF
+}
+
+enum PartyKind {
+  CUSTOMER
+  SUPPLIER
+  BOTH
+}
+
+enum CustomerType {
+  RETAILER
+  CONTRACTOR
+  END_USER
+  SUB_DEALER
+  OTHER
+}
+
+enum DocStatus {
+  ACTIVE
+  CANCELLED
+}
+
+enum StockMovementType {
+  OPENING
+  PURCHASE
+  SALE
+  SALE_RETURN
+  PURCHASE_RETURN
+  TRANSFER_IN
+  TRANSFER_OUT
+  DAMAGE
+  ADJUSTMENT
+}
+
+enum AdjustmentType {
+  OPENING
+  DAMAGE
+  ADJUSTMENT
+}
+
+enum LedgerEntryType {
+  OPENING
+  SALE
+  SALE_RETURN
+  PURCHASE
+  PURCHASE_RETURN
+  PAYMENT_IN
+  PAYMENT_OUT
+  INCENTIVE
+  ADJUSTMENT
+}
+
+enum AccountType {
+  CASH
+  BANK
+  MOBILE
+}
+
+enum AccountEntryType {
+  OPENING
+  PAYMENT_IN
+  PAYMENT_OUT
+  EXPENSE
+  SALARY
+  ADVANCE
+  OWNER_CAPITAL
+  OWNER_DRAWING
+  TRANSFER_IN
+  TRANSFER_OUT
+  PURCHASE_COST
+  INCENTIVE
+}
+
+enum PaymentDirection {
+  IN
+  OUT
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  CHEQUE
+  MOBILE_BANKING
+}
+
+enum PaymentStatus {
+  CLEARED
+  PENDING
+  BOUNCED
+  CANCELLED
+}
+
+enum OwnerTxnType {
+  CAPITAL
+  DRAWING
+}
+
+enum IncentiveType {
+  COMMISSION
+  TARGET_BONUS
+  OTHER
+}
+
+enum IncentiveSettlement {
+  LEDGER_CREDIT
+  MONEY_RECEIVED
+}
+
+enum TargetMetric {
+  QUANTITY
+  AMOUNT
+}
+
+enum RefType {
+  OPENING
+  SALE
+  SALE_RETURN
+  PURCHASE
+  PURCHASE_RETURN
+  PAYMENT
+  EXPENSE
+  SALARY
+  ADVANCE
+  OWNER_TXN
+  TRANSFER
+  STOCK_TRANSFER
+  STOCK_ADJUSTMENT
+  INCENTIVE
+}
+
+// ─────────────────────── Tenant and access ───────────────────────
+
+model Business {
+  id                 String   @id @default(cuid())
+  name               String
+  nameBn             String?
+  ownerName          String?
+  phone              String?
+  email              String?
+  address            String?
+  addressBn          String?
+  logoPath           String?
+  tradeLicenseNo     String?
+  binNo              String?
+  memoFooter         String?
+  memoFooterBn       String?
+  currencySymbol     String   @default("৳")
+  allowNegativeStock Boolean  @default(false)
+  /// JSON object of document-number prefix overrides, e.g. {"SALE":"MEMO"}
+  docPrefixes        String   @default("{}")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  users              User[]
+  counters           Counter[]
+  auditLogs          AuditLog[]
+  areas              Area[]
+  parties            Party[]
+  partyEntries       PartyLedgerEntry[]
+  units              Unit[]
+  categories         Category[]
+  brands             Brand[]
+  products           Product[]
+  warehouses         Warehouse[]
+  stockMovements     StockMovement[]
+  stockTransfers     StockTransfer[]
+  stockAdjustments   StockAdjustment[]
+  purchases          Purchase[]
+  purchaseReturns    PurchaseReturn[]
+  sales              Sale[]
+  saleReturns        SaleReturn[]
+  accounts           Account[]
+  accountEntries     AccountEntry[]
+  payments           Payment[]
+  accountTransfers   AccountTransfer[]
+  expenseCategories  ExpenseCategory[]
+  expenses           Expense[]
+  ownerTransactions  OwnerTransaction[]
+  employees          Employee[]
+  salaryPayments     SalaryPayment[]
+  employeeAdvances   EmployeeAdvance[]
+  supplierTargets    SupplierTarget[]
+  incentives         Incentive[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  businessId   String
+  business     Business @relation(fields: [businessId], references: [id])
+  name         String
+  username     String
+  passwordHash String
+  role         Role
+  phone        String?
+  locale       String   @default("en")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  employee          Employee?
+  auditLogs         AuditLog[]
+  sales             Sale[]
+  saleReturns       SaleReturn[]
+  purchases         Purchase[]
+  purchaseReturns   PurchaseReturn[]
+  payments          Payment[]
+  accountTransfers  AccountTransfer[]
+  expenses          Expense[]
+  ownerTransactions OwnerTransaction[]
+  salaryPayments    SalaryPayment[]
+  employeeAdvances  EmployeeAdvance[]
+  incentives        Incentive[]
+  stockTransfers    StockTransfer[]
+  stockAdjustments  StockAdjustment[]
+
+  @@unique([businessId, username])
+  @@index([businessId])
+}
+
+/// Gapless document-number sequences, per business, per key, per year.
+model Counter {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  key        String
+  year       Int
+  value      Int      @default(0)
+
+  @@unique([businessId, key, year])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  /// CREATE | UPDATE | CANCEL | LOGIN | OVERRIDE | STATUS
+  action     String
+  entity     String
+  entityId   String
+  summary    String?
+  createdAt  DateTime @default(now())
+
+  @@index([businessId, createdAt])
+  @@index([entity, entityId])
+}
+
+// ──────────────────────────── Parties ────────────────────────────
+
+model Area {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  name       String
+  nameBn     String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  parties Party[]
+
+  @@unique([businessId, name])
+}
+
+/// A customer, a supplier company, or both.
+model Party {
+  id              String        @id @default(cuid())
+  businessId      String
+  business        Business      @relation(fields: [businessId], references: [id])
+  kind            PartyKind
+  code            String?
+  name            String
+  nameBn          String?
+  contactPerson   String?
+  phone           String?
+  altPhone        String?
+  email           String?
+  address         String?
+  areaId          String?
+  area            Area?         @relation(fields: [areaId], references: [id])
+  nidNo           String?
+  customerType    CustomerType?
+  /// 0 = no limit
+  creditLimit     BigInt        @default(0)
+  /// 0 = not set
+  creditDays      Int           @default(0)
+  dealerCode      String?
+  officerName     String?
+  officerPhone    String?
+  securityDeposit BigInt        @default(0)
+  note            String?
+  isActive        Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  ledgerEntries   PartyLedgerEntry[]
+  products        Product[]
+  purchases       Purchase[]
+  purchaseReturns PurchaseReturn[]
+  sales           Sale[]
+  saleReturns     SaleReturn[]
+  payments        Payment[]
+  targets         SupplierTarget[]
+  incentives      Incentive[]
+
+  @@index([businessId, kind])
+  @@index([businessId, phone])
+}
+
+/// Debit = the party owes us more. Credit = the party owes us less (or we owe them).
+model PartyLedgerEntry {
+  id         String          @id @default(cuid())
+  businessId String
+  business   Business        @relation(fields: [businessId], references: [id])
+  partyId    String
+  party      Party           @relation(fields: [partyId], references: [id])
+  date       DateTime
+  type       LedgerEntryType
+  debit      BigInt          @default(0)
+  credit     BigInt          @default(0)
+  refType    RefType
+  refId      String
+  note       String?
+  createdAt  DateTime        @default(now())
+
+  @@index([businessId, partyId, date])
+  @@index([businessId, date])
+  @@index([refType, refId])
+}
+
+// ──────────────────────────── Catalog ────────────────────────────
+
+model Unit {
+  id           String   @id @default(cuid())
+  businessId   String
+  business     Business @relation(fields: [businessId], references: [id])
+  name         String
+  nameBn       String?
+  shortName    String
+  allowDecimal Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  products Product[]
+
+  @@unique([businessId, name])
+}
+
+model Category {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  name       String
+  nameBn     String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  products Product[]
+  targets  SupplierTarget[]
+
+  @@unique([businessId, name])
+}
+
+model Brand {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  name       String
+  nameBn     String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  products Product[]
+
+  @@unique([businessId, name])
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  businessId    String
+  business      Business  @relation(fields: [businessId], references: [id])
+  name          String
+  nameBn        String?
+  sku           String?
+  categoryId    String?
+  category      Category? @relation(fields: [categoryId], references: [id])
+  brandId       String?
+  brand         Brand?    @relation(fields: [brandId], references: [id])
+  supplierId    String?
+  supplier      Party?    @relation(fields: [supplierId], references: [id])
+  unitId        String
+  unit          Unit      @relation(fields: [unitId], references: [id])
+  purchasePrice BigInt    @default(0)
+  salePrice     BigInt    @default(0)
+  /// Weighted average landed cost per unit, maintained by stock posting.
+  avgCost       BigInt    @default(0)
+  /// milli-units; 0 = no alert
+  lowStockLevel Int       @default(0)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  movements           StockMovement[]
+  purchaseItems       PurchaseItem[]
+  purchaseReturnItems PurchaseReturnItem[]
+  saleItems           SaleItem[]
+  saleReturnItems     SaleReturnItem[]
+  transferItems       StockTransferItem[]
+  adjustmentItems     StockAdjustmentItem[]
+  targets             SupplierTarget[]
+
+  @@unique([businessId, sku])
+  @@index([businessId])
+}
+
+// ───────────────────────────── Stock ─────────────────────────────
+
+model Warehouse {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  name       String
+  nameBn     String?
+  address    String?
+  isDefault  Boolean  @default(false)
+  /// Only the seeded "Direct Delivery" warehouse is virtual.
+  isVirtual  Boolean  @default(false)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  movements       StockMovement[]
+  transfersFrom   StockTransfer[]   @relation("TransferFrom")
+  transfersTo     StockTransfer[]   @relation("TransferTo")
+  adjustments     StockAdjustment[]
+  purchases       Purchase[]
+  purchaseReturns PurchaseReturn[]
+  sales           Sale[]
+  saleReturns     SaleReturn[]
+
+  @@index([businessId])
+}
+
+model StockMovement {
+  id          String            @id @default(cuid())
+  businessId  String
+  business    Business          @relation(fields: [businessId], references: [id])
+  productId   String
+  product     Product           @relation(fields: [productId], references: [id])
+  warehouseId String
+  warehouse   Warehouse         @relation(fields: [warehouseId], references: [id])
+  date        DateTime
+  type        StockMovementType
+  /// signed milli-units: + in, − out
+  qty         Int
+  unitCost    BigInt
+  refType     RefType
+  refId       String
+  createdAt   DateTime          @default(now())
+
+  @@index([businessId, productId, warehouseId])
+  @@index([businessId, date])
+  @@index([refType, refId])
+}
+
+model StockTransfer {
+  id              String    @id @default(cuid())
+  businessId      String
+  business        Business  @relation(fields: [businessId], references: [id])
+  number          String
+  date            DateTime
+  fromWarehouseId String
+  fromWarehouse   Warehouse @relation("TransferFrom", fields: [fromWarehouseId], references: [id])
+  toWarehouseId   String
+  toWarehouse     Warehouse @relation("TransferTo", fields: [toWarehouseId], references: [id])
+  note            String?
+  status          DocStatus @default(ACTIVE)
+  createdById     String
+  createdBy       User      @relation(fields: [createdById], references: [id])
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  items StockTransferItem[]
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+}
+
+model StockTransferItem {
+  id         String        @id @default(cuid())
+  transferId String
+  transfer   StockTransfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product       @relation(fields: [productId], references: [id])
+  qty        Int
+}
+
+model StockAdjustment {
+  id          String         @id @default(cuid())
+  businessId  String
+  business    Business       @relation(fields: [businessId], references: [id])
+  number      String
+  date        DateTime
+  warehouseId String
+  warehouse   Warehouse      @relation(fields: [warehouseId], references: [id])
+  type        AdjustmentType
+  reason      String?
+  status      DocStatus      @default(ACTIVE)
+  createdById String
+  createdBy   User           @relation(fields: [createdById], references: [id])
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  items StockAdjustmentItem[]
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+}
+
+model StockAdjustmentItem {
+  id           String          @id @default(cuid())
+  adjustmentId String
+  adjustment   StockAdjustment @relation(fields: [adjustmentId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product         @relation(fields: [productId], references: [id])
+  /// signed milli-units
+  qty          Int
+  unitCost     BigInt
+}
+
+// ─────────────────────────── Purchases ───────────────────────────
+
+model Purchase {
+  id                String    @id @default(cuid())
+  businessId        String
+  business          Business  @relation(fields: [businessId], references: [id])
+  number            String
+  date              DateTime
+  supplierId        String
+  supplier          Party     @relation(fields: [supplierId], references: [id])
+  warehouseId       String
+  warehouse         Warehouse @relation(fields: [warehouseId], references: [id])
+  supplierInvoiceNo String?
+  doNo              String?
+  vehicleNo         String?
+  driverName        String?
+  driverPhone       String?
+  subTotal          BigInt
+  discount          BigInt    @default(0)
+  /// subTotal − discount: what we owe the supplier
+  total             BigInt
+  transportCost     BigInt    @default(0)
+  labourCost        BigInt    @default(0)
+  costAccountId     String?
+  costAccount       Account?  @relation(fields: [costAccountId], references: [id])
+  isDirectDelivery  Boolean   @default(false)
+  note              String?
+  status            DocStatus @default(ACTIVE)
+  createdById       String
+  createdBy         User      @relation(fields: [createdById], references: [id])
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  items      PurchaseItem[]
+  returns    PurchaseReturn[]
+  payments   Payment[]
+  directSale Sale?
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+  @@index([businessId, supplierId])
+}
+
+model PurchaseItem {
+  id             String   @id @default(cuid())
+  purchaseId     String
+  purchase       Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product  @relation(fields: [productId], references: [id])
+  qty            Int
+  unitPrice      BigInt
+  lineTotal      BigInt
+  /// unit price after discount share plus transport/labour share
+  landedUnitCost BigInt
+}
+
+model PurchaseReturn {
+  id          String    @id @default(cuid())
+  businessId  String
+  business    Business  @relation(fields: [businessId], references: [id])
+  number      String
+  date        DateTime
+  supplierId  String
+  supplier    Party     @relation(fields: [supplierId], references: [id])
+  warehouseId String
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id])
+  purchaseId  String?
+  purchase    Purchase? @relation(fields: [purchaseId], references: [id])
+  total       BigInt
+  note        String?
+  status      DocStatus @default(ACTIVE)
+  createdById String
+  createdBy   User      @relation(fields: [createdById], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  items    PurchaseReturnItem[]
+  payments Payment[]
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+}
+
+model PurchaseReturnItem {
+  id        String         @id @default(cuid())
+  returnId  String
+  return    PurchaseReturn @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product        @relation(fields: [productId], references: [id])
+  qty       Int
+  unitPrice BigInt
+  lineTotal BigInt
+}
+
+// ───────────────────────────── Sales ─────────────────────────────
+
+model Sale {
+  id               String    @id @default(cuid())
+  businessId       String
+  business         Business  @relation(fields: [businessId], references: [id])
+  number           String
+  date             DateTime
+  /// null = walk-in customer
+  customerId       String?
+  customer         Party?    @relation(fields: [customerId], references: [id])
+  walkInName       String?
+  walkInPhone      String?
+  warehouseId      String
+  warehouse        Warehouse @relation(fields: [warehouseId], references: [id])
+  salesmanId       String?
+  salesman         Employee? @relation(fields: [salesmanId], references: [id])
+  subTotal         BigInt
+  discount         BigInt    @default(0)
+  transportCharge  BigInt    @default(0)
+  labourCharge     BigInt    @default(0)
+  /// subTotal − discount + transportCharge + labourCharge
+  total            BigInt
+  deliveryAddress  String?
+  vehicleNo        String?
+  driverName       String?
+  driverPhone      String?
+  isDirectDelivery Boolean   @default(false)
+  linkedPurchaseId String?   @unique
+  linkedPurchase   Purchase? @relation(fields: [linkedPurchaseId], references: [id])
+  note             String?
+  status           DocStatus @default(ACTIVE)
+  createdById      String
+  createdBy        User      @relation(fields: [createdById], references: [id])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  items    SaleItem[]
+  returns  SaleReturn[]
+  payments Payment[]
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+  @@index([businessId, customerId])
+}
+
+model SaleItem {
+  id        String  @id @default(cuid())
+  saleId    String
+  sale      Sale    @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  qty       Int
+  unitPrice BigInt
+  lineTotal BigInt
+  /// cost per unit snapshotted at posting (avgCost, or landed cost for direct delivery)
+  unitCost  BigInt
+}
+
+model SaleReturn {
+  id          String    @id @default(cuid())
+  businessId  String
+  business    Business  @relation(fields: [businessId], references: [id])
+  number      String
+  date        DateTime
+  customerId  String?
+  customer    Party?    @relation(fields: [customerId], references: [id])
+  warehouseId String
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id])
+  saleId      String?
+  sale        Sale?     @relation(fields: [saleId], references: [id])
+  total       BigInt
+  note        String?
+  status      DocStatus @default(ACTIVE)
+  createdById String
+  createdBy   User      @relation(fields: [createdById], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  items    SaleReturnItem[]
+  payments Payment[]
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+}
+
+model SaleReturnItem {
+  id        String     @id @default(cuid())
+  returnId  String
+  return    SaleReturn @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product    @relation(fields: [productId], references: [id])
+  qty       Int
+  unitPrice BigInt
+  lineTotal BigInt
+  unitCost  BigInt
+}
+
+// ───────────────────────────── Money ─────────────────────────────
+
+model Account {
+  id             String      @id @default(cuid())
+  businessId     String
+  business       Business    @relation(fields: [businessId], references: [id])
+  name           String
+  nameBn         String?
+  type           AccountType
+  bankName       String?
+  branch         String?
+  accountNo      String?
+  mobileProvider String?
+  mobileNo       String?
+  isDefault      Boolean     @default(false)
+  isActive       Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  entries           AccountEntry[]
+  payments          Payment[]
+  transfersFrom     AccountTransfer[]  @relation("AccountTransferFrom")
+  transfersTo       AccountTransfer[]  @relation("AccountTransferTo")
+  expenses          Expense[]
+  ownerTransactions OwnerTransaction[]
+  salaryPayments    SalaryPayment[]
+  employeeAdvances  EmployeeAdvance[]
+  incentives        Incentive[]
+  purchaseCosts     Purchase[]
+
+  @@index([businessId])
+}
+
+model AccountEntry {
+  id         String           @id @default(cuid())
+  businessId String
+  business   Business         @relation(fields: [businessId], references: [id])
+  accountId  String
+  account    Account          @relation(fields: [accountId], references: [id])
+  date       DateTime
+  type       AccountEntryType
+  amountIn   BigInt           @default(0)
+  amountOut  BigInt           @default(0)
+  refType    RefType
+  refId      String
+  note       String?
+  createdAt  DateTime         @default(now())
+
+  @@index([businessId, accountId, date])
+  @@index([businessId, date])
+  @@index([refType, refId])
+}
+
+model Payment {
+  id               String           @id @default(cuid())
+  businessId       String
+  business         Business         @relation(fields: [businessId], references: [id])
+  number           String
+  date             DateTime
+  direction        PaymentDirection
+  /// null only for walk-in sale payments and refunds
+  partyId          String?
+  party            Party?           @relation(fields: [partyId], references: [id])
+  accountId        String
+  account          Account          @relation(fields: [accountId], references: [id])
+  amount           BigInt
+  method           PaymentMethod
+  status           PaymentStatus    @default(CLEARED)
+  chequeNo         String?
+  chequeBank       String?
+  chequeDate       DateTime?
+  clearedAt        DateTime?
+  txnRef           String?
+  saleId           String?
+  sale             Sale?            @relation(fields: [saleId], references: [id])
+  purchaseId       String?
+  purchase         Purchase?        @relation(fields: [purchaseId], references: [id])
+  saleReturnId     String?
+  saleReturn       SaleReturn?      @relation(fields: [saleReturnId], references: [id])
+  purchaseReturnId String?
+  purchaseReturn   PurchaseReturn?  @relation(fields: [purchaseReturnId], references: [id])
+  note             String?
+  createdById      String
+  createdBy        User             @relation(fields: [createdById], references: [id])
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+  @@index([businessId, partyId])
+  @@index([businessId, status])
+  @@index([saleId])
+}
+
+model AccountTransfer {
+  id            String    @id @default(cuid())
+  businessId    String
+  business      Business  @relation(fields: [businessId], references: [id])
+  number        String
+  date          DateTime
+  fromAccountId String
+  fromAccount   Account   @relation("AccountTransferFrom", fields: [fromAccountId], references: [id])
+  toAccountId   String
+  toAccount     Account   @relation("AccountTransferTo", fields: [toAccountId], references: [id])
+  amount        BigInt
+  note          String?
+  status        DocStatus @default(ACTIVE)
+  createdById   String
+  createdBy     User      @relation(fields: [createdById], references: [id])
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+}
+
+model ExpenseCategory {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id])
+  name       String
+  nameBn     String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  expenses Expense[]
+
+  @@unique([businessId, name])
+}
+
+model Expense {
+  id          String          @id @default(cuid())
+  businessId  String
+  business    Business        @relation(fields: [businessId], references: [id])
+  number      String
+  date        DateTime
+  categoryId  String
+  category    ExpenseCategory @relation(fields: [categoryId], references: [id])
+  accountId   String
+  account     Account         @relation(fields: [accountId], references: [id])
+  amount      BigInt
+  paidTo      String?
+  note        String?
+  status      DocStatus       @default(ACTIVE)
+  createdById String
+  createdBy   User            @relation(fields: [createdById], references: [id])
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@unique([businessId, number])
+  @@index([businessId, date])
+}
+
+model OwnerTransaction {
+  id          String       @id @default(cuid())
+  businessId  String
+  business    Business     @relation(fields: [businessId], references: [id])
+  date        DateTime
+  type        OwnerTxnType
+  accountId   String
+  account     Account      @relation(fields: [accountId], references: [id])
+  amount      BigInt
+  note        String?
+  status      DocStatus    @default(ACTIVE)
+  createdById String
+  createdBy   User         @relation(fields: [createdById], references: [id])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([businessId, date])
+}
+
+// ───────────────────────────── Staff ─────────────────────────────
+
+model Employee {
+  id            String    @id @default(cuid())
+  businessId    String
+  business      Business  @relation(fields: [businessId], references: [id])
+  name          String
+  nameBn        String?
+  designation   String?
+  phone         String?
+  address       String?
+  nidNo         String?
+  joinDate      DateTime?
+  monthlySalary BigInt    @default(0)
+  userId        String?   @unique
+  user          User?     @relation(fields: [userId], references: [id])
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sales          Sale[]
+  salaryPayments SalaryPayment[]
+  advances       EmployeeAdvance[]
+
+  @@index([businessId])
+}
+
+model SalaryPayment {
+  id              String    @id @default(cuid())
+  businessId      String
+  business        Business  @relation(fields: [businessId], references: [id])
+  employeeId      String
+  employee        Employee  @relation(fields: [employeeId], references: [id])
+  date            DateTime
+  /// "YYYY-MM"
+  month           String
+  basic           BigInt
+  bonus           BigInt    @default(0)
+  deduction       BigInt    @default(0)
+  advanceDeducted BigInt    @default(0)
+  /// basic + bonus − deduction − advanceDeducted
+  netPaid         BigInt
+  accountId       String
+  account         Account   @relation(fields: [accountId], references: [id])
+  note            String?
+  status          DocStatus @default(ACTIVE)
+  createdById     String
+  createdBy       User      @relation(fields: [createdById], references: [id])
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([businessId, month])
+  @@index([businessId, date])
+}
+
+model EmployeeAdvance {
+  id          String    @id @default(cuid())
+  businessId  String
+  business    Business  @relation(fields: [businessId], references: [id])
+  employeeId  String
+  employee    Employee  @relation(fields: [employeeId], references: [id])
+  date        DateTime
+  amount      BigInt
+  accountId   String
+  account     Account   @relation(fields: [accountId], references: [id])
+  note        String?
+  status      DocStatus @default(ACTIVE)
+  createdById String
+  createdBy   User      @relation(fields: [createdById], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([businessId, date])
+}
+
+// ──────────────────────── Company schemes ────────────────────────
+
+model SupplierTarget {
+  id          String       @id @default(cuid())
+  businessId  String
+  business    Business     @relation(fields: [businessId], references: [id])
+  supplierId  String
+  supplier    Party        @relation(fields: [supplierId], references: [id])
+  title       String
+  periodStart DateTime
+  periodEnd   DateTime
+  metric      TargetMetric
+  /// milli-units when QUANTITY, paisa when AMOUNT
+  targetValue BigInt
+  productId   String?
+  product     Product?     @relation(fields: [productId], references: [id])
+  categoryId  String?
+  category    Category?    @relation(fields: [categoryId], references: [id])
+  rewardNote  String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  incentives Incentive[]
+
+  @@index([businessId, supplierId])
+}
+
+model Incentive {
+  id          String              @id @default(cuid())
+  businessId  String
+  business    Business            @relation(fields: [businessId], references: [id])
+  supplierId  String
+  supplier    Party               @relation(fields: [supplierId], references: [id])
+  date        DateTime
+  type        IncentiveType
+  periodLabel String?
+  amount      BigInt
+  settlement  IncentiveSettlement
+  accountId   String?
+  account     Account?            @relation(fields: [accountId], references: [id])
+  targetId    String?
+  target      SupplierTarget?     @relation(fields: [targetId], references: [id])
+  note        String?
+  status      DocStatus           @default(ACTIVE)
+  createdById String
+  createdBy   User                @relation(fields: [createdById], references: [id])
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@index([businessId, date])
+}

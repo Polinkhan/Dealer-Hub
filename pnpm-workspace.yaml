@@ -1,0 +1,11 @@
+onlyBuiltDependencies:
+  - better-sqlite3
+  - prisma
+  - "@prisma/engines"
+  - esbuild
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
+  - "@parcel/watcher"
+  - "@swc/core"
