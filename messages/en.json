@@ -377,7 +377,10 @@
       "action": "Action",
       "entity": "Record",
       "summary": "Summary"
-    }
+    },
+    "backup": "Backup",
+    "backupHint": "Download the whole database as one file. Keep a copy somewhere safe every week.",
+    "downloadBackup": "Download backup"
   },
   "accounts": {
     "totalBalance": "Total in all accounts",
@@ -756,5 +759,120 @@
     "partyOwes": "Amount due to us: {amount}",
     "weOwe": "Amount we owe: {amount}",
     "settled": "Account settled."
+  },
+  "dashboard": {
+    "greeting": "Hello, {name}",
+    "todaySales": "Today's sales",
+    "memos": "{count, plural, one {# memo} other {# memos}}",
+    "todayCollection": "Collected today",
+    "cashInHand": "Cash in hand",
+    "bankAndMobile": "Bank & mobile",
+    "customerDue": "Customers owe",
+    "customersOwing": "{count, plural, one {# customer} other {# customers}}",
+    "supplierPayable": "We owe companies",
+    "supplierAdvance": "Advance with companies",
+    "stockValue": "Stock value",
+    "monthProfit": "Net profit this month",
+    "last30": "Last 30 days",
+    "sales": "Sales",
+    "collection": "Collection",
+    "topProducts": "Top products this month",
+    "topDues": "Biggest dues",
+    "viewAll": "View all",
+    "noDues": "No dues. Everyone has paid.",
+    "recentMemos": "Recent memos",
+    "lowStock": "Low stock",
+    "stockOk": "All stock above alert levels.",
+    "pendingCheques": "Pending cheques",
+    "noCheques": "No cheques waiting."
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "Day book, dues, sales, profit and more. Every report prints and exports to CSV.",
+    "list": {
+      "day-book": {
+        "title": "Day book",
+        "hint": "Every taka in and out of each account."
+      },
+      "dues": {
+        "title": "Customer dues",
+        "hint": "Who owes what, and for how long."
+      },
+      "party-statement": {
+        "title": "Party statement",
+        "hint": "Ledger for one customer or company, ready to print."
+      },
+      "sales": {
+        "title": "Sales",
+        "hint": "By day, product, customer or salesman."
+      },
+      "purchases": {
+        "title": "Purchases",
+        "hint": "By day, company or product."
+      },
+      "stock": {
+        "title": "Stock",
+        "hint": "On hand per godown and stock value."
+      },
+      "profit-loss": {
+        "title": "Profit and loss",
+        "hint": "Revenue, cost, expenses and net profit."
+      },
+      "expenses": {
+        "title": "Expenses",
+        "hint": "By category and by day."
+      },
+      "supplier-accounts": {
+        "title": "Company accounts",
+        "hint": "Purchases, payments and incentives per company."
+      },
+      "salary": {
+        "title": "Salary",
+        "hint": "Paid salaries by month and advances due."
+      }
+    },
+    "opening": "Opening",
+    "closing": "Closing",
+    "totalIn": "Total in",
+    "totalOut": "Total out",
+    "lastPayment": "Last payment",
+    "duesSummary": "{count, plural, one {# customer owes} other {# customers owe}} {total}",
+    "count": "Count",
+    "cost": "Cost",
+    "margin": "Margin",
+    "salesSummary": "{count, plural, one {# memo} other {# memos}}, goods {total}",
+    "chargesCollected": "transport & labour charged {total}",
+    "ownOnly": "your memos only",
+    "noSalesman": "No salesman",
+    "purchasesSummary": "{count, plural, one {# purchase} other {# purchases}}, {total}; our transport & labour {extra}",
+    "supplierHint": "Positive = we owe the company.",
+    "weOweClosing": "We owe (closing)",
+    "by": {
+      "day": "By day",
+      "product": "By product",
+      "customer": "By customer",
+      "salesman": "By salesman",
+      "supplier": "By company",
+      "category": "By category"
+    },
+    "pnl": {
+      "title": "Profit and loss",
+      "item": "Item",
+      "amount": "Amount",
+      "grossSales": "Sales (after discount)",
+      "salesReturns": "Sales returns",
+      "revenue": "Net sales",
+      "cogs": "Cost of goods sold",
+      "grossProfit": "Gross profit",
+      "chargesIncome": "Transport & labour charged",
+      "incentiveIncome": "Company incentives",
+      "otherIncome": "Other income",
+      "salary": "Salaries",
+      "operatingExpenses": "Operating expenses",
+      "stockLoss": "Stock loss (damage, corrections)",
+      "netProfit": "Net profit",
+      "margin": "Net margin: {percent}% of net sales.",
+      "note": "Cost of goods uses the weighted average cost at the time of each sale, including truck fare and labour on purchases."
+    }
   }
 }

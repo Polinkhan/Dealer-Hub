@@ -377,7 +377,10 @@
       "action": "কাজ",
       "entity": "রেকর্ড",
       "summary": "সারাংশ"
-    }
+    },
+    "backup": "ব্যাকআপ",
+    "backupHint": "পুরো ডাটাবেস একটি ফাইল হিসেবে ডাউনলোড করুন। প্রতি সপ্তাহে একটি কপি নিরাপদে রাখুন।",
+    "downloadBackup": "ব্যাকআপ ডাউনলোড"
   },
   "accounts": {
     "totalBalance": "সব হিসাবে মোট",
@@ -756,5 +759,120 @@
     "partyOwes": "আমাদের পাওনা: {amount}",
     "weOwe": "আমাদের দেনা: {amount}",
     "settled": "হিসাব পরিশোধিত।"
+  },
+  "dashboard": {
+    "greeting": "স্বাগতম, {name}",
+    "todaySales": "আজকের বিক্রয়",
+    "memos": "{count, plural, other {#টি মেমো}}",
+    "todayCollection": "আজকের আদায়",
+    "cashInHand": "হাতে নগদ",
+    "bankAndMobile": "ব্যাংক ও মোবাইল",
+    "customerDue": "ক্রেতাদের বাকি",
+    "customersOwing": "{count, plural, other {#জন ক্রেতা}}",
+    "supplierPayable": "কোম্পানির পাওনা",
+    "supplierAdvance": "কোম্পানিতে অগ্রিম",
+    "stockValue": "মজুদের মূল্য",
+    "monthProfit": "এই মাসের নিট লাভ",
+    "last30": "গত ৩০ দিন",
+    "sales": "বিক্রয়",
+    "collection": "আদায়",
+    "topProducts": "এই মাসের শীর্ষ পণ্য",
+    "topDues": "সবচেয়ে বেশি বাকি",
+    "viewAll": "সব দেখুন",
+    "noDues": "কোনো বাকি নেই।",
+    "recentMemos": "সাম্প্রতিক মেমো",
+    "lowStock": "কম মজুদ",
+    "stockOk": "সব মজুদ সতর্কসীমার উপরে।",
+    "pendingCheques": "অপেক্ষমাণ চেক",
+    "noCheques": "কোনো চেক অপেক্ষায় নেই।"
+  },
+  "reports": {
+    "title": "রিপোর্ট",
+    "description": "দৈনিক খাতা, বাকি, বিক্রয়, লাভ ও আরও। প্রতিটি রিপোর্ট প্রিন্ট ও CSV করা যায়।",
+    "list": {
+      "day-book": {
+        "title": "দৈনিক খাতা",
+        "hint": "প্রতিটি হিসাবে টাকার আসা-যাওয়া।"
+      },
+      "dues": {
+        "title": "ক্রেতাদের বাকি",
+        "hint": "কে কত বাকি, কতদিন ধরে।"
+      },
+      "party-statement": {
+        "title": "পক্ষের বিবরণী",
+        "hint": "একজন ক্রেতা বা কোম্পানির খতিয়ান, প্রিন্টের জন্য।"
+      },
+      "sales": {
+        "title": "বিক্রয়",
+        "hint": "দিন, পণ্য, ক্রেতা বা বিক্রয়কর্মী অনুযায়ী।"
+      },
+      "purchases": {
+        "title": "ক্রয়",
+        "hint": "দিন, কোম্পানি বা পণ্য অনুযায়ী।"
+      },
+      "stock": {
+        "title": "মজুদ",
+        "hint": "গুদাম অনুযায়ী মজুদ ও মূল্য।"
+      },
+      "profit-loss": {
+        "title": "লাভ-ক্ষতি",
+        "hint": "আয়, খরচ ও নিট লাভ।"
+      },
+      "expenses": {
+        "title": "খরচ",
+        "hint": "খাত ও দিন অনুযায়ী।"
+      },
+      "supplier-accounts": {
+        "title": "কোম্পানির হিসাব",
+        "hint": "প্রতিটি কোম্পানির ক্রয়, পরিশোধ ও প্রণোদনা।"
+      },
+      "salary": {
+        "title": "বেতন",
+        "hint": "মাস অনুযায়ী বেতন ও বকেয়া অগ্রিম।"
+      }
+    },
+    "opening": "শুরুতে",
+    "closing": "শেষে",
+    "totalIn": "মোট আসা",
+    "totalOut": "মোট যাওয়া",
+    "lastPayment": "শেষ পরিশোধ",
+    "duesSummary": "{count, plural, other {#জন ক্রেতার}} কাছে বাকি {total}",
+    "count": "সংখ্যা",
+    "cost": "খরচ",
+    "margin": "মার্জিন",
+    "salesSummary": "{count, plural, other {#টি মেমো}}, পণ্য {total}",
+    "chargesCollected": "পরিবহন ও শ্রমিক চার্জ {total}",
+    "ownOnly": "শুধু আপনার মেমো",
+    "noSalesman": "বিক্রয়কর্মী নেই",
+    "purchasesSummary": "{count, plural, other {#টি ক্রয়}}, {total}; আমাদের পরিবহন ও শ্রমিক {extra}",
+    "supplierHint": "ধনাত্মক = কোম্পানি আমাদের কাছে পাবে।",
+    "weOweClosing": "আমাদের দেনা (শেষে)",
+    "by": {
+      "day": "দিন অনুযায়ী",
+      "product": "পণ্য অনুযায়ী",
+      "customer": "ক্রেতা অনুযায়ী",
+      "salesman": "বিক্রয়কর্মী অনুযায়ী",
+      "supplier": "কোম্পানি অনুযায়ী",
+      "category": "খাত অনুযায়ী"
+    },
+    "pnl": {
+      "title": "লাভ-ক্ষতি",
+      "item": "বিবরণ",
+      "amount": "টাকা",
+      "grossSales": "বিক্রয় (ছাড়ের পরে)",
+      "salesReturns": "বিক্রয় ফেরত",
+      "revenue": "নিট বিক্রয়",
+      "cogs": "বিক্রিত পণ্যের খরচ",
+      "grossProfit": "মোট লাভ",
+      "chargesIncome": "পরিবহন ও শ্রমিক চার্জ",
+      "incentiveIncome": "কোম্পানির প্রণোদনা",
+      "otherIncome": "অন্যান্য আয়",
+      "salary": "বেতন",
+      "operatingExpenses": "পরিচালন খরচ",
+      "stockLoss": "মজুদ ক্ষতি (নষ্ট, সমন্বয়)",
+      "netProfit": "নিট লাভ",
+      "margin": "নিট মার্জিন: নিট বিক্রয়ের {percent}%।",
+      "note": "পণ্যের খরচ প্রতিটি বিক্রয়ের সময়ের গড় খরচ ধরে হিসাব করা, ক্রয়ের গাড়ি ভাড়া ও শ্রমিকসহ।"
+    }
   }
 }

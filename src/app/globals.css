@@ -171,8 +171,14 @@
 }
 
 @media print {
-  .no-print {
+  .no-print,
+  [data-slot="sidebar"],
+  [data-slot="sidebar-gap"] {
     display: none !important;
+  }
+  /* Reports printed from inside the app use the full page width. */
+  [data-slot="sidebar-inset"] {
+    margin: 0 !important;
   }
   html,
   body {

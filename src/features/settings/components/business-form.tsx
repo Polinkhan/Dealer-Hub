@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { ImageUpIcon, Trash2Icon } from "lucide-react";
+import { DownloadIcon, ImageUpIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
@@ -74,6 +74,26 @@ function LogoCard({ hasLogo }: { hasLogo: boolean }) {
             {t("common.delete")}
           </Button>
         )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function BackupCard() {
+  const t = useTranslations("settings");
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{t("backup")}</CardTitle>
+        <CardDescription>{t("backupHint")}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Button asChild variant="outline">
+          <a href="/api/backup" download>
+            <DownloadIcon data-icon="inline-start" />
+            {t("downloadBackup")}
+          </a>
+        </Button>
       </CardContent>
     </Card>
   );
@@ -186,6 +206,7 @@ export function BusinessForm({ settings }: { settings: BusinessSettings }) {
           </Button>
         </div>
       </form>
+      <BackupCard />
     </div>
   );
 }
