@@ -55,6 +55,17 @@ export const zOptionalDate = z
 
 export const zMonth = z.string().regex(/^\d{4}-\d{2}$/, { error: "v.date" });
 
+/** One priced document line: product, quantity (milli) and unit price (paisa). */
+export const zLine = z.object({
+  productId: z.string().min(1, { error: "v.required" }),
+  qty: zQty,
+  unitPrice: zMoney,
+});
+export type LineInput = z.infer<typeof zLine>;
+
+/** At least one line. */
+export const zLines = z.array(zLine).min(1, { error: "v.required" }).max(200);
+
 /** "" / undefined / whitespace → null; anything else trimmed. */
 export function nn(value: string | null | undefined): string | null {
   if (value === null || value === undefined) return null;

@@ -14,6 +14,7 @@ import type {
 } from "@/generated/prisma/enums";
 import type { Tx } from "./db";
 import type { Ctx } from "./context";
+import { nextAverage } from "./costing";
 import { toBig } from "./money";
 
 export interface LedgerRef {
@@ -143,9 +144,7 @@ export async function recomputeAvgCost(tx: Tx, ctx: Ctx, productIds: Iterable<st
     let avg = 0;
     for (const m of movements) {
       const cost = Number(m.unitCost);
-      if (m.qty > 0) {
-        avg = onHand <= 0 ? cost : Math.round((onHand * avg + m.qty * cost) / (onHand + m.qty));
-      }
+      if (m.qty > 0) avg = nextAverage(onHand, avg, m.qty, cost);
       onHand += m.qty;
     }
 

@@ -8,7 +8,7 @@
  */
 import type { Db } from "./db";
 import type { Ctx } from "./context";
-import { InsufficientStockError } from "./errors";
+import { AppError, InsufficientStockError } from "./errors";
 import { formatQty } from "./qty";
 
 // ─────────────────────────── Stock ───────────────────────────
@@ -87,6 +87,26 @@ export async function assertStockAvailable(
     if (available < qty) {
       const product = await db.product.findUnique({ where: { id: productId }, select: { name: true } });
       throw new InsufficientStockError(product?.name ?? productId, formatQty(available), formatQty(qty));
+    }
+  }
+}
+
+/**
+ * After an edit or cancel, make sure no product went below zero in
+ * `warehouseId` (e.g. cancelling a purchase whose goods were already sold).
+ */
+export async function assertNonNegativeStock(db: Db, ctx: Ctx, warehouseId: string, productIds: string[]): Promise<void> {
+  if (productIds.length === 0) return;
+  const business = await db.business.findUniqueOrThrow({
+    where: { id: ctx.businessId },
+    select: { allowNegativeStock: true },
+  });
+  if (business.allowNegativeStock) return;
+  const levels = await getStockByProduct(db, ctx, { warehouseId, productIds: [...new Set(productIds)] });
+  for (const [productId, qty] of levels) {
+    if (qty < 0) {
+      const product = await db.product.findUnique({ where: { id: productId }, select: { name: true } });
+      throw new AppError("stockWouldGoNegative", { product: product?.name ?? productId, short: formatQty(-qty) });
     }
   }
 }

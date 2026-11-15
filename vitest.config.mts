@@ -13,6 +13,7 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.test.ts"],
     globalSetup: ["tests/global-setup.ts"],
+    env: { DATABASE_URL: "file:./prisma/test.db", SESSION_SECRET: "test-secret-test-secret-test-secret" },
     // Posting tests share one SQLite file, so run test files one at a time.
     fileParallelism: false,
     testTimeout: 30_000,

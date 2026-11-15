@@ -27,6 +27,13 @@ interface FormDialogProps {
 }
 
 /**
+ * React bubbles events through portals to the React parent. When a dialog's
+ * form sits inside another form (e.g. "add customer" inside a sale memo),
+ * its submit would also submit the outer form; stop it at the dialog.
+ */
+const stopSubmit = (e: React.FormEvent) => e.stopPropagation();
+
+/**
  * A dialog or side sheet that hosts a form. Each feature wraps it in its own
  * client component, e.g. <CustomerFormDialog />.
  */
@@ -57,7 +64,9 @@ export function FormDialog({
             <SheetTitle>{title}</SheetTitle>
             {description && <SheetDescription>{description}</SheetDescription>}
           </SheetHeader>
-          <div className="px-4 pb-6">{open && children({ close })}</div>
+          <div className="px-4 pb-6" onSubmit={stopSubmit}>
+            {open && children({ close })}
+          </div>
         </SheetContent>
       </Sheet>
     );
@@ -71,7 +80,7 @@ export function FormDialog({
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
-        {open && children({ close })}
+        <div onSubmit={stopSubmit}>{open && children({ close })}</div>
       </DialogContent>
     </Dialog>
   );

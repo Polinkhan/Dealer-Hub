@@ -5,7 +5,8 @@ import { DateText, MoneyText } from "@/components/shared/money-text";
 import { PageHeader } from "@/components/shared/page-header";
 import { SearchInput } from "@/components/shared/search-input";
 import { StatusBadge } from "@/components/shared/status-badge";
-import { CancelTransferButton } from "@/features/accounts/components/cancel-transfer-button";
+import { CancelDocButton } from "@/components/shared/cancel-doc-button";
+import { cancelTransfer } from "@/features/accounts/actions";
 import { listTransfers, type TransferRow } from "@/features/accounts/service";
 import { requirePermission } from "@/lib/auth";
 import { rangeFromParams } from "@/lib/dates";
@@ -28,7 +29,7 @@ export default async function TransfersPage({ searchParams }: PageProps<"/accoun
       key: "status",
       header: "",
       align: "right",
-      cell: (r) => (r.status === "CANCELLED" ? <StatusBadge kind="docStatus" value="CANCELLED" /> : <CancelTransferButton id={r.id} />),
+      cell: (r) => (r.status === "CANCELLED" ? <StatusBadge kind="docStatus" value="CANCELLED" /> : <CancelDocButton action={cancelTransfer} id={r.id} compact />),
     },
   ];
 
